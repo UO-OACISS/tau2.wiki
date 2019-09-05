@@ -31,7 +31,7 @@ $ ./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=
 $ make -j install
 ```
 
-When using different compilers (i.e. PGI), you specify them on the configuration line like so:
+When using different compilers (i.e. PGI), you specify them on the configuration line like so (for historical reasons, the fortran compiler is specified by vendor, not name...in _most_ cases):
 
 ```
 $ ./configure -cc=pgcc -c++=pgc++ -fortran=pgi ...
