@@ -18,6 +18,8 @@ By default, that will build TAU with binutils, libdwarf, libelf, libunwind (all 
 spack install tau@develop~pdt
 ```
 
+_Note: As of September 5, 2019, the TAU spack package was missing support for the POSIX I/O wrapper.  That's been requested as a pull request, but if not yet merged and you want POSIX I/O wrapper support, use this installation package: https://github.com/khuck/spack/blob/develop/var/spack/repos/builtin/packages/tau/package.py_
+
 ### ...or Manually
 
 TAU will download and build many dependencies, with the exception of PAPI - usually pre-installed on systems.  TAU assumes the GCC compilers by default.  For ABI compatibility, TAU requires you build with the same compiler and MPI configuration used with ADIOS2 and the application(s).  By default TAU will install in-place, in `tau2/$arch`.
