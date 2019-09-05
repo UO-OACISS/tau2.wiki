@@ -693,3 +693,7 @@ NODE 0;CONTEXT 0;THREAD 1:
 
 (other threads/nodes follow)
 ```
+
+## Tracing
+
+...watch this space...
