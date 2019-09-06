@@ -1,9 +1,27 @@
 # Quick links:
+* [Dependencies](#dependencies)
 * [Installing TAU with Spack](#installing-tau-with-spack)
 * [Installing TAU on Summit (ORNL)](#installing-tau-on-summit-ornl)
 * [Installing TAU on Cori (BNL)](#installing-tau-on-cori-bnl)
 * [Installing TAU on Theta (ANL)](#installing-tau-on-theta-anl)
 * [Installing TAU on x86_64 Linux systems](#installing-tau-on-x86_64-linux-systems)
+
+## Dependencies
+
+The only build dependency that TAU requires is PDT, _if_ you want to auto-instrument code.  TAU can instrument code without PDT, but it will use compiler-based instrumentation which has historically added large amounts of measurement overhead.  PDT is a source-to-source code instrumentation utility that will add TAU instrumentation to source code.  TAU can also use Dyninst, PEBIL or MAQAO for binary instrumentation (not described here).  For more information on binary instrumentation, please contact tau-bugs@cs.uoregon.edu.  Spack will automatically build PDT before building TAU.  The following instructions are for manual installation.
+
+To build PDT for code instrumentation, do the following (assumes GCC compilers, for other compilers see the output from `./configure -help`):
+
+```
+wget http://tau.uoregon.edu/pdt.tgz
+tar -xvzf pdt.tgz
+cd pdtoolkit-3.25
+./configure -GNU -prefix=/path/to/installation
+make -j
+make install
+```
+
+After installation, PDT can be added to the TAU configuration line with `-pdt=/path/to/installation -pdt_c++=g++`.  Because the instrumentation tools are front-end tools, they can be compiled with GCC and do not have to be compiled with the same complier used to compile the measurement library.  However, the compiler used to build PDT should be specified to the TAU configuration, unless the full stack is built with the same compilers.
 
 ## Installing TAU with Spack
 
