@@ -741,6 +741,10 @@ If you are eventually targeting OTF2 (Vampir), you can set the `TAU_TRACE_FORMAT
 
 ![Vampir image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/vampir.heat.16.4.100.png)
 
+...and this is what it looks like in Vampir when written straight to OTF2 (no conversion):
+
+![Vampir native OTF2 image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/vampir-native.heat.16.4.100.png)
+
 ...and this is what it looks like in JumpShot:
 
 ![JumpShot image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/jumpshot.heat.16.4.100.png)
