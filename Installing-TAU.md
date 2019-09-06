@@ -125,20 +125,20 @@ TAU will download and build many dependencies, with the exception of libraries s
 An important note: TAU is (currently) incompatible with Darshan.  So before building TAU or using it on the compute nodes, the Darshan runtime module must be unloaded.
 
 ```
-$ module unload darshan-runtime
-$ module load gcc/6.4.0 papi/5.6.0 cuda/9.2
-$ git clone https://github.com/UO-OACISS/tau2.git
-$ cd tau2
-$ ./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
-$ make -j install
+module unload darshan-runtime
+module load gcc/6.4.0 papi/5.6.0 cuda/9.2
+git clone https://github.com/UO-OACISS/tau2.git
+cd tau2
+./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+make -j install
 ```
 
 When using different compilers (i.e. PGI), you specify them on the configuration line like so (for historical reasons, the fortran compiler is specified by vendor, not name...in _most_ cases):
 
 ```
-$ module unload darshan-runtime
-$ module load papi/5.6.0 cuda/9.2
-$ ./configure -cc=pgcc -c++=pgc++ -fortran=pgi -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+module unload darshan-runtime
+module load papi/5.6.0 cuda/9.2
+./configure -cc=pgcc -c++=pgc++ -fortran=pgi -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
 make -j install
 ```
 
@@ -153,10 +153,10 @@ TAU has two options for support with OpenMP - OPARI instrumentation or OMPT.  Fo
 To configure TAU with OpenMP and OMPT support, replace `-pthread` with `-openmp -ompt`:
 
 ```
-$ module unload darshan-runtime
-$ module load gcc/6.4.0 papi/5.6.0 cuda/9.2
-$ ./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -openmp -ompt -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
-$ make -j install
+module unload darshan-runtime
+module load gcc/6.4.0 papi/5.6.0 cuda/9.2
+./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -openmp -ompt -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+make -j install
 ```
 
 ## Installing TAU on Cori (BNL)
