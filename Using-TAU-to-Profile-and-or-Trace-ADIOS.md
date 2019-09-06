@@ -737,7 +737,7 @@ tau2otf2 tau.trc tau.edf traces
 tau2slog2 tau.trc tau.edf -o traces.slog2
 ```
 
-If you are eventually targeting OTF2 (Vampir), you can set the `TAU_TRACE_FORMAT=otf2` environment variable before writing, and the trace will be written directly.  Regardless, this is what the trace of the above example looks like in Vampir:
+If you are eventually targeting OTF2 (Vampir), you can set the `TAU_TRACE_FORMAT=otf2` environment variable before writing, and the trace will be written directly.  Regardless, this is what the trace of the above example looks like in Vampir (after setting colors for groups of events):
 
 ![Vampir image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/vampir.heat.16.4.100.png)
 
