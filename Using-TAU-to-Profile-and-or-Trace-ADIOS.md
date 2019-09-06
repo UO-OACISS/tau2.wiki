@@ -707,6 +707,17 @@ NODE 0;CONTEXT 0;THREAD 1:
 
 ## Tracing
 
+_Note: on a test system at uoregon.edu, the machine has an Infiniband interface and LibFabric installed.  The CMake configuration for ADIOS2 detected LibFabric and decided to use RDMA as the default protocol.  Runtime errors led us to force the SST transport to be WAN instead of RDMA.  That is done with:_
+
+```xml
+    <io name="SimulationOutput">
+        <engine type="SST">
+            <parameter key="OpenTimeoutSecs" value="10.0"/>
+            <parameter key="DataTransport" value="WAN"/>
+        </engine>
+    </io>
+```
+
 In order to collect a trace of an ADIOS2 coupled application, the easiest way is to launch the writer and reader using MPMD.  The ADIOS2 tutorial example HeatTransfer is normally launched like this:
 
 ```
