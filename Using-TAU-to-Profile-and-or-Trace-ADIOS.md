@@ -708,3 +708,5 @@ NODE 0;CONTEXT 0;THREAD 1:
 ## Tracing
 
 ...watch this space...
+
+![Vampir image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/vampir.heat.16.4.100.png)
