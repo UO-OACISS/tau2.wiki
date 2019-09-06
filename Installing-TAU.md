@@ -120,7 +120,7 @@ Virtual Packages:
 
 ## Installing TAU on Summit (ORNL)
 
-TAU will download and build many dependencies, with the exception of libraries such as PAPI and CUDA - usually pre-installed on systems.  TAU assumes the GCC compilers by default.  For ABI compatibility, TAU requires you build with the same compiler and MPI configuration used with ADIOS2 and the application(s).  By default TAU will install in-place, in `tau2/$arch`.
+TAU will download and build most dependencies, with the exception of libraries such as PAPI and CUDA - usually pre-installed on systems.  TAU assumes the GCC compilers by default.  For ABI compatibility, TAU requires you build with the same compiler and MPI configuration used with ADIOS2 and the application(s).  By default TAU will install in-place, in `tau2/$arch`.
 
 An important note: TAU is (currently) incompatible with Darshan.  So before building TAU or using it on the compute nodes, the Darshan runtime module must be unloaded.
 
