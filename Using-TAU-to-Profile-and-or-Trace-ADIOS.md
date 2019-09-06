@@ -11,7 +11,7 @@ _Instructions tested with ADIOS2 v2.4.0 release on September 5, 2019_
 
 ## TAU installation
 
-ADIOS2 performance can be measured using the tau_exec program which is included in TAU (https://github.com/UO-OACISS/tau2).  TAU configuration should auto-detect the architecture that it is building on, and with systems that require cross-compilation (Cray) it will build the measurement library for the compute nodes and the front-end tools for the login nodes.  To configure/install TAU, do one of the following:
+ADIOS2 performance can be measured using the tau_exec program which is included in TAU (https://github.com/UO-OACISS/tau2).  TAU configuration should auto-detect the architecture that it is building on, and with systems that require cross-compilation (Cray) it will build the measurement library for the compute nodes and the front-end tools for the login nodes.  To configure/install TAU, do one of the following (for more details, see the main [Installing TAU](https://github.com/UO-OACISS/tau2/wiki/Installing-TAU) page):
 
 ### ...with Spack
 
