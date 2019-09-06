@@ -142,6 +142,23 @@ $ ./configure -cc=pgcc -c++=pgc++ -fortran=pgi -bfd=download -dwarf=download -el
 make -j install
 ```
 
+### OpenACC Support
+
+TAU will automatically detect OpenACC support with the compiler/platform.  See the tau2/examples/openacc directory for details and an example.
+
+### OpenMP Support
+
+TAU has two options for support with OpenMP - OPARI instrumentation or OMPT.  For olderIntel, LLVM and GCC compilers, TAU can download and build the modern LLVM OpenMP runtime and use that for OMPT measurement.  Newer compilers (LLVM 8.0+, Intel 19+) have OMPT support built-in to the runtime.  TAU will detect whether the Compiler has OMPT support, and use it if available.  If not, it will build and use the LLVM library.  When using other compilers (i.e. PGI, XL, etc.) the only other option is OPARI.  For OPARI support, see tau2/examples/opari for more information.
+
+To configure TAU with OpenMP and OMPT support, replace `-pthread` with `-openmp -ompt`:
+
+```
+$ module unload darshan-runtime
+$ module load gcc/6.4.0 papi/5.6.0 cuda/9.2
+$ ./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -openmp -ompt -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+$ make -j install
+```
+
 ## Installing TAU on Cori (BNL)
 
 TBD
