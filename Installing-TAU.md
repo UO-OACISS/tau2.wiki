@@ -7,11 +7,140 @@
 
 ## Installing TAU with Spack
 
-TBD
+TAU configuration should auto-detect the architecture that it is building on, and with systems that require cross-compilation (Cray) it will build the measurement library for the compute nodes and the front-end tools for the login nodes.  To configure/install TAU, do one of the following:
+
+## TAU installation
+
+### ...with Spack
+
+With a recent Spack (http://github.com:spack/spack) installation, do:
+
+```
+spack install tau@develop
+```
+
+By default, that will build TAU with binutils, libdwarf, libelf, libunwind (all used for sampling, call site resolution and compiler-based instrumentation for address resolution), otf2 (for tracing support), papi (hardware counter support), PDT (auto-instrumentation support), pthread (for threading support).  That is, the TAU configuration in Spack will look something like: `tau@develop%gcc@8.1.0~bgq+binutils~comm~craycnl~cuda~gasnet+libdwarf+libelf+libunwind~likwid~mpi~ompt~opari~openmp+otf2+papi+pdt~phase~ppc64le+pthreads~python~scorep~shmem~x86_64`.  If your only interest is in using TAU to measure ADIOS2, you can save time/space by installing TAU without PDT:
+
+```
+spack install tau@develop~pdt
+```
+
+_Note: As of September 5, 2019, the TAU spack package was missing support for the POSIX I/O wrapper.  That's been requested as a pull request, but if not yet merged and you want POSIX I/O wrapper support, use this installation package: https://github.com/khuck/spack/blob/develop/var/spack/repos/builtin/packages/tau/package.py_
+
+Here is a summary of the TAU info message in Spack:
+
+```
+$ spack info tau
+Package:   tau
+
+Description:
+    A portable profiling and tracing toolkit for performance analysis of
+    parallel programs written in Fortran, C, C++, UPC, Java, Python.
+
+Homepage: http://www.cs.uoregon.edu/research/tau
+
+Tags: 
+    None
+
+Preferred version:  
+    2.28.2      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.28.2.tar.gz
+
+Safe versions:  
+    develop     [git] https://github.com/UO-OACISS/tau2 on branch master
+    2.28.2      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.28.2.tar.gz
+    2.28.1      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.28.1.tar.gz
+    2.28        https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.28.tar.gz
+    2.27.2p1    https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.27.2p1.tar.gz
+    2.27.2      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.27.2.tar.gz
+    2.27.1      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.27.1.tar.gz
+    2.27        https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.27.tar.gz
+    2.26.3      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.26.3.tar.gz
+    2.26.2      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.26.2.tar.gz
+    2.26.1      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.26.1.tar.gz
+    2.26        https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.26.tar.gz
+    2.25        https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.25.tar.gz
+    2.24.1      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.24.1.tar.gz
+    2.24        https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.24.tar.gz
+    2.23.1      https://www.cs.uoregon.edu/research/tau/tau_releases/tau-2.23.1.tar.gz
+
+Variants:
+    Name [Default]    Allowed values    Description
+
+
+    bgq [off]         True, False       Build for IBM BlueGene/Q
+                                        compute nodes
+    binutils [on]     True, False       Activates support of BFD GNU
+                                        Binutils
+    comm [off]        True, False       Generate profiles with MPI
+                                        communicator info
+    craycnl [off]     True, False       Build for Cray compute nodes
+    cuda [off]        True, False       Activates CUDA support
+    fortran [on]      True, False       Activates Fortran support
+    gasnet [off]      True, False       Activates GASNET support
+    io [on]           True, False       Activates POSIX I/O support
+    libdwarf [on]     True, False       Activates support of libdwarf
+    libelf [on]       True, False       Activates support of libelf
+    libunwind [on]    True, False       Activates support of libunwind
+    likwid [off]      True, False       Activates LIKWID support
+    mpi [off]         True, False       Specify use of TAU MPI wrapper
+                                        library
+    ompt [off]        True, False       Activates OMPT instrumentation
+    opari [off]       True, False       Activates Opari2
+                                        instrumentation
+    openmp [off]      True, False       Use OpenMP threads
+    otf2 [on]         True, False       Activates support of Open
+                                        Trace Format (OTF)
+    papi [on]         True, False       Activates Performance API
+    pdt [on]          True, False       Use PDT for source code
+                                        instrumentation
+    phase [off]       True, False       Generate phase based profiles
+    ppc64le [off]     True, False       Build for IBM Power LE nodes
+    pthreads [on]     True, False       Use POSIX threads
+    python [off]      True, False       Activates Python support
+    scorep [off]      True, False       Activates SCOREP support
+    shmem [off]       True, False       Activates SHMEM support
+    x86_64 [off]      True, False       Force build for x86 Linux
+                                        instead of auto-detect
+
+Installation Phases:
+    install
+
+Build Dependencies:
+    binutils  cuda  gasnet  libdwarf  libelf  libunwind  likwid  mpi  otf2  papi  pdt  python  scorep
+
+Link Dependencies:
+    binutils  cuda  gasnet  libdwarf  libelf  libunwind  likwid  mpi  otf2  papi  pdt  python  scorep
+
+Run Dependencies:
+    None
+
+Virtual Packages: 
+    None
+```
 
 ## Installing TAU on Summit (ORNL)
 
-TBD
+TAU will download and build many dependencies, with the exception of libraries such as PAPI and CUDA - usually pre-installed on systems.  TAU assumes the GCC compilers by default.  For ABI compatibility, TAU requires you build with the same compiler and MPI configuration used with ADIOS2 and the application(s).  By default TAU will install in-place, in `tau2/$arch`.
+
+An important note: TAU is (currently) incompatible with Darshan.  So before building TAU or using it on the compute nodes, the Darshan runtime module must be unloaded.
+
+```
+$ module unload darshan-runtime
+$ module load gcc/6.4.0 papi/5.6.0 cuda/9.2
+$ git clone https://github.com/UO-OACISS/tau2.git
+$ cd tau2
+$ ./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+$ make -j install
+```
+
+When using different compilers (i.e. PGI), you specify them on the configuration line like so (for historical reasons, the fortran compiler is specified by vendor, not name...in _most_ cases):
+
+```
+$ module unload darshan-runtime
+$ module load papi/5.6.0 cuda/9.2
+$ ./configure -cc=pgcc -c++=pgc++ -fortran=pgi -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=${OLCF_PAPI_ROOT} -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+make -j install
+```
 
 ## Installing TAU on Cori (BNL)
 
@@ -24,4 +153,3 @@ TBD
 ## Installing TAU on x86_64 Linux systems
 
 TBD
-
