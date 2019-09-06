@@ -6,9 +6,13 @@
 * [Installing TAU on Theta (ANL)](#installing-tau-on-theta-anl)
 * [Installing TAU on x86_64 Linux systems](#installing-tau-on-x86_64-linux-systems)
 
+## A Note about TAU Dependencies
+
+All TAU "dependencies" are optional - TAU can be configured and compiled with just `./configure && make -j install`.  However, that configuration will not be very useful - there will be no support for threads, MPI, etc.  CUDA, PAPI and PDT support is described below, but all three are optional.  If your code doesn't use CUDA, then you don't have to configure TAU with `-cuda` or load the module (where applicable).  TAU is quite capable with the recommended set of configuration options: `-bfd=download -dwarf=download -elf=download -unwind=download -otf=download -pthread -mpi -iowrapper`.
+
 ## Dependencies
 
-The only build dependency that TAU requires is PDT, _if_ you want to auto-instrument code.  TAU can instrument code without PDT, but it will use compiler-based instrumentation which has historically added large amounts of measurement overhead.  PDT is a source-to-source code instrumentation utility that will add TAU instrumentation to source code.  TAU can also use Dyninst, PEBIL or MAQAO for binary instrumentation (not described here).  For more information on binary instrumentation, please contact tau-bugs@cs.uoregon.edu.  Spack will automatically build PDT before building TAU.  The following instructions are for manual installation.
+The only build dependency that TAU requires to be built before TAU is PDT, _if_ you want to auto-instrument code.  TAU can instrument code without PDT, but it will use compiler-based instrumentation which has historically added large amounts of measurement overhead.  PDT is a source-to-source code instrumentation utility that will add TAU instrumentation to source code.  For more information on PDT, see [https://tau.uoregon.edu/pdt](https://www.cs.uoregon.edu/research/tau/pdt/home.php).  TAU can also use [Dyninst](https://www.dyninst.org), [PEBIL](https://www.sdsc.edu/pmac/tools/pebil.html) or [MAQAO](http://www.maqao.org) for binary instrumentation (not described here).  For more information on binary instrumentation, please contact tau-bugs@cs.uoregon.edu.  Spack will automatically build PDT before building TAU.  The following instructions are for manual installation.
 
 To build PDT for code instrumentation, do the following (assumes GCC compilers, for other compilers see the output from `./configure -help`):
 
