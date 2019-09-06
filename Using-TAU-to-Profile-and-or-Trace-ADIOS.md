@@ -707,6 +707,40 @@ NODE 0;CONTEXT 0;THREAD 1:
 
 ## Tracing
 
-...watch this space...
+In order to collect a trace of an ADIOS2 coupled application, the easiest way is to launch the writer and reader using MPMD.  The ADIOS2 tutorial example HeatTransfer is normally launched like this:
+
+```
+mpirun \
+    -n 16 $te ./heatSimulation sim.bp  4 4  64 64 100 10 : \
+    -n 4 $te ./heatAnalysis sim.bp analysis.bp 2 2
+```
+
+To collect a trace, `tau_exec` is used to wrap both applications, and a TAU environment variable is set:
+
+```
+te="tau_exec -T mpi,pthread"
+export TAU_TRACE=1
+
+rm -f tautrace* events*
+mpirun \
+    -n 16 $te ./heatSimulation sim.bp  4 4  64 64 100 10 : \
+    -n 4 $te ./heatAnalysis sim.bp analysis.bp 2 2
+```
+
+...and after the trace files are generated, they have to be merged and converted to either OTF2 (to be read by Vampir) or SLOG2 (to be read by JumpShot).  Keep in mind that _both_ applications will be merged into the same trace.
+
+```
+rm -f tau.trc tau.edf
+tau_treemerge.pl
+rm -rf traces*
+tau2otf2 tau.trc tau.edf traces
+tau2slog2 tau.trc tau.edf -o traces.slog2
+```
+
+If you are eventually targeting OTF2 (Vampir), you can set the `TAU_TRACE_FORMAT=otf2` environment variable before writing, and the trace will be written directly.  Regardless, this is what the trace of the above example looks like in Vampir:
 
 ![Vampir image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/vampir.heat.16.4.100.png)
+
+...and this is what it looks like in JumpShot:
+
+![JumpShot image with Heat Transfer tutorial example, 16 simulation nodes and 4 analysis nodes.](images/jumpshot.heat.16.4.100.png)
