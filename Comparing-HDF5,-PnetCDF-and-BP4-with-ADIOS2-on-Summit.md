@@ -172,7 +172,7 @@ jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
 
 The results show that the HDF5 implementations are dominated by calls to `MPI_File_set_view()`, `MPI_File_write_at_all()` and `MPI_File_write_at()` calls.
 
-![ParaProf comparison of runs.](images/hdf5_study/comparison-exclusive.png)
+![ParaProf comparison of runs.](images/hdf5_study/comparison-inclusive.png)
 
 ## HDF5 native API:
 
