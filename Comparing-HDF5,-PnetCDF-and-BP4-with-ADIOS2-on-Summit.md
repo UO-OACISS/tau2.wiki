@@ -4,7 +4,7 @@ This is an overview of how to compare different I/O engines in ADIOS2 on Summit,
 
 ## Building ADIOS2
 
-The khuck/ADIOS2 fork of ORNL-ADIOS/ADIOS2 contains extra instrumentation in the adios_iotest code, no other changes from the main fork master (as of Sept. 11, 2019).
+The khuck/ADIOS2 fork of ORNL-ADIOS/ADIOS2 contains extra instrumentation in the adios_iotest code, no other changes from the main fork master (as of Sept. 11, 2019).  This test can be done with the main fork with the same result, just no instrumented events from the adios_iotest application.  The interesting details come from the MPI and HDF5 measurements.
 
 ```bash
 cd $HOME/src
