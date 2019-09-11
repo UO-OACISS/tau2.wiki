@@ -261,7 +261,7 @@ FUNCTION SUMMARY (mean):
   0.0            0            0    0.666667     19.8333          0 progress_engine 
 ```
 
-![ParaProf view of native exclusive times.](images/hdf5_study/native-exclusive.pdf)
+![ParaProf view of native exclusive times.](images/hdf5_study/native-exclusive.png)
 
 ## HDF5 engine from ADIOS2:
 
