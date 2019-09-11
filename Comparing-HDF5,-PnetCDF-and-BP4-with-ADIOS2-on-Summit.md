@@ -4,7 +4,7 @@ This is an overview of how to compare different I/O engines in ADIOS2 on Summit,
 
 ## Building ADIOS2
 
-The khuck/ADIOS2 fork of ORNL-ADIOS/ADIOS2 contains extra instrumentation in the adios_iotest code, no other changes from the main fork master.
+The khuck/ADIOS2 fork of ORNL-ADIOS/ADIOS2 contains extra instrumentation in the adios_iotest code, no other changes from the main fork master (as of Sept. 11, 2019).
 
 ```bash
 cd $HOME/src
