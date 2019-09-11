@@ -43,6 +43,8 @@ make -j8 install
 ## Build TAU
 
 ```bash
+# Unload the Darshan wrapper, it is incompatible with TAU
+module unload darshan-runtime
 # Get the code
 cd $HOME/src
 git clone http://github.com/UO-OACISS/tau2
@@ -52,3 +54,46 @@ cd tau2
 # Build
 make -j8 install
 ```
+
+## Build the HDF5 library wrapper
+
+This is a manual process, as the automated process currently only supports C code, but the HDF5 headers are C++.
+
+```bash
+# Has to be accessible on compute nodes
+cd $MEMBERWORK/gen010
+mkdir hdf5_wrapper
+cd hdf5_wrapper
+# Make a soft link to the library headers and libraries
+ln -s ${OLCF_HDF5_ROOT}/include/*.h .
+ln -s ${OLCF_HDF5_ROOT}/lib/*.so .
+# Set your path to use the PDT and TAU tools
+export PATH=$HOME/src/pdtoolkit-3.25.1/ibm64linux/bin:$PATH
+export PATH=$MEMBERWORK/gen010/tau2_adios2/ibm64linux/bin:$PATH
+# Generate the PDB file from the header
+cxxparse hdf5.h `tau_cc.sh -tau:showincludes`
+```
+
+The PDB file will contain many symbols we don't need nor want.  We can selectively generate the wrapper using a selective instrumentation file.  Create a file called `select.tau` with the contents:
+
+```
+BEGIN_INCLUDE_LIST
+"#H5#"
+END_INCLUDE_LIST
+```
+
+Then generate the wrapper:
+
+```bash
+# Generate the wrapper code
+export TAU_MAKEFILE=$MEMBERWORK/gen010/tau2_adios2/ibm64linux/lib/Makefile.tau-adios2_hdf5-gnu-mpi-pthread-pdt
+tau_wrap hdf5.h.pdb hdf5.h -o wr.cpp -w libhdf5.so -r libhdf5.so -c++ -f ./select.tau
+cd hdf5_wrapper
+```
+
+Now we can compile our wrapper. Unfortunately, there is a bug in the tau_wrap code, so we have to edit the Makefile.  Change `CC=$(TAU_CC)` to `CC=$(TAU_CXX)`.  Then, change `EXTRA_FLAGS=` to `EXTRA_FLAGS=-fpermissive`.  Now compile the wrapper.
+
+```bash
+make
+```
+
