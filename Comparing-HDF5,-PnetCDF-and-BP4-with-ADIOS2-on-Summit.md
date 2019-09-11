@@ -99,6 +99,8 @@ make
 
 # Running the tests
 
+The input deck was changed from 100 iterations to 20, as HDF5 1.10.5 was crashing after 22 iterations (also happened on other platforms).  Also, the input configuration was changed to write to the NVME on Summit.
+
 To run the tests, the following submission script was used:
 
 ```bash
@@ -170,11 +172,13 @@ jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
 
 # Results
 
-The results show that the HDF5 implementations are dominated by calls to `MPI_File_set_view()`, `MPI_File_write_at_all()` and `MPI_File_write_at()` calls.
+The results show that the HDF5 implementations are dominated by calls to `MPI_File_set_view()`, `MPI_File_write_at_all()` and `MPI_File_write_at()` calls.  Here is a view comparing a profile of rank 0 from each of the three runs:
 
 ![ParaProf comparison of runs.](images/hdf5_study/comparison-inclusive.png)
 
 ## HDF5 native API:
+
+Here is the full profile from the native HDF5 run:
 
 ```bash
 FUNCTION SUMMARY (mean):
@@ -263,10 +267,14 @@ FUNCTION SUMMARY (mean):
   0.0            0            0    0.666667     19.8333          0 progress_engine 
 ```
 
+Here is a ParaProf view of the same data:
+
 ![ParaProf view of native exclusive times.](images/hdf5_study/native-exclusive.png)
 ![ParaProf view of native nested inclusive times.](images/hdf5_study/native-treetable.png)
 
 ## HDF5 engine from ADIOS2:
+
+Here is the full profile from the ADIOS2 HDF5 engine run:
 
 ```bash
 FUNCTION SUMMARY (mean):
@@ -356,10 +364,14 @@ FUNCTION SUMMARY (mean):
   0.0            0            0    0.666667     19.7222          0 progress_engine
 ```
 
+Here is a ParaProf view of the same data:
+
 ![ParaProf view of HDF5 engine exclusive times.](images/hdf5_study/engine-exclusive.png)
 ![ParaProf view of HDF5 engine nested inclusive times.](images/hdf5_study/engine-treetable.png)
 
 ## ADIOS2 BP4 engine:
+
+Here is the full profile from the ADIOS2 BP4 engine run:
 
 ```bash
 FUNCTION SUMMARY (mean):
@@ -425,6 +437,8 @@ FUNCTION SUMMARY (mean):
   0.0      0.00122      0.00122    0.111111           0         11 lseek()
   0.0            0            0    0.666667     20.0556          0 progress_engine 
 ```
+
+Here is a ParaProf view of the same data:
 
 ![ParaProf view of BP4 exclusive times.](images/hdf5_study/bp4-exclusive.png)
 ![ParaProf view of BP4 nested inclusive times.](images/hdf5_study/bp4-treetable.png)
