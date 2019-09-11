@@ -97,3 +97,6 @@ Now we can compile our wrapper. Unfortunately, there is a bug in the tau_wrap co
 make
 ```
 
+# Running the tests
+
+
