@@ -172,6 +172,8 @@ jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
 
 The results show that the HDF5 implementations are dominated by calls to `MPI_File_set_view()`, `MPI_File_write_at_all()` and `MPI_File_write_at()` calls.
 
+![ParaProf comparison of runs.](images/hdf5_study/comparison-exclusive.png)
+
 ## HDF5 native API:
 
 ```bash
@@ -261,7 +263,8 @@ FUNCTION SUMMARY (mean):
   0.0            0            0    0.666667     19.8333          0 progress_engine 
 ```
 
-![ParaProf view of native exclusive times.](images/hdf5_study/native-exclusive.pdf)
+![ParaProf view of native exclusive times.](images/hdf5_study/native-exclusive.png)
+![ParaProf view of native nested inclusive times.](images/hdf5_study/native-treetable.png)
 
 ## HDF5 engine from ADIOS2:
 
@@ -353,6 +356,9 @@ FUNCTION SUMMARY (mean):
   0.0            0            0    0.666667     19.7222          0 progress_engine
 ```
 
+![ParaProf view of HDF5 engine exclusive times.](images/hdf5_study/engine-exclusive.png)
+![ParaProf view of HDF5 engine nested inclusive times.](images/hdf5_study/engine-treetable.png)
+
 ## ADIOS2 BP4 engine:
 
 ```bash
@@ -419,3 +425,7 @@ FUNCTION SUMMARY (mean):
   0.0      0.00122      0.00122    0.111111           0         11 lseek()
   0.0            0            0    0.666667     20.0556          0 progress_engine 
 ```
+
+![ParaProf view of BP4 exclusive times.](images/hdf5_study/bp4-exclusive.png)
+![ParaProf view of BP4 nested inclusive times.](images/hdf5_study/bp4-treetable.png)
+
