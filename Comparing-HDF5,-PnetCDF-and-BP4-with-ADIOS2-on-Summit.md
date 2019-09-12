@@ -99,7 +99,7 @@ make
 
 # Running the tests
 
-The input deck was changed from 100 iterations to 20, as HDF5 1.10.5 was crashing after 22 iterations (also happened on other platforms).  Also, the input configuration was changed to write to the NVME on Summit.
+The input deck was changed from 100 iterations to 20, as HDF5 1.10.5 was crashing after 22 iterations (also happened on other platforms).
 
 To run the tests, the following submission script was used:
 
@@ -109,7 +109,7 @@ To run the tests, the following submission script was used:
 #BSUB -P GEN010TOOLS
 #BSUB -W 10
 #BSUB -nnodes 1
-#BSUB -alloc_flags "NVME"
+#BSUB -alloc_flags "smt4"
 #BSUB -J tau-test
 #BSUB -o tau-test.%J
 #BSUB -e tau-test.%J
@@ -117,13 +117,13 @@ To run the tests, the following submission script was used:
 module unload darshan-runtime
 module load gcc/8.1.1 hdf5 sz bzip2 zfp
 
-NSETS=6
-NMPIS=6
+NSETS=96
+NMPIS=96
 NCORES=7
 NSETSNODE=6
 NGPUS=0
-X=3
-Y=2
+X=12
+Y=8
  
 export TAU_PROFILE_FORMAT=merged
 export TAU_CALLPATH=1
@@ -145,7 +145,7 @@ tau="tau_exec -T adios2_hdf5,gnu,mpi,pthread,pdt -io \
 # Native
 
 export TAU_PROFILE_PREFIX=native
-jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
+rm -rf stream_T1.h5
 $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 --hdf5 -v -w -t 
@@ -153,7 +153,7 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 # Engine
 
 export TAU_PROFILE_PREFIX=engine
-jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
+rm -rf stream_T1.h5
 $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 -x ${MEMBERWORK}/gen010/hdf5_test/pipe2_hdf5.xml -v -w -t
@@ -161,13 +161,11 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 # BP4
 
 export TAU_PROFILE_PREFIX=bp4
-jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
+rm -rf stream_T1.h5
 $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 -x ${MEMBERWORK}/gen010/hdf5_test/pipe2_bp4.xml -v -w -t
 
-# Cleanup the NVMe
-jsrun -n 1 rm -rf /mnt/bb/$USER/stream_T1.h5
 ```
 
 # Results
@@ -186,85 +184,85 @@ FUNCTION SUMMARY (mean):
 %Time    Exclusive    Inclusive       #Call      #Subrs  Inclusive Name
               msec   total msec                          usec/call 
 ---------------------------------------------------------------------------------------
-100.0        0.138        2,003           1          30    2003099 .TAU application
-100.0          669        2,002    0.333333     688.889    6008365 main 
- 60.0           28        1,202     6.66667     9728.89     180313 Write 
- 53.8           31        1,077     3333.33     43333.3        323 putHDF5Array 
- 25.1          112          503     3333.33     38769.6        151 herr_t H5Dset_extent(hid_t, const hsize_t *) C
- 21.7           81          434     3333.33     56666.7        130 herr_t H5Dwrite(hid_t, hid_t, hid_t, hid_t, hid_t, const void *) C
- 15.5          310          310     13333.3           0         23 MPI_File_set_view()
- 13.9          265          277     6666.67       10000         42 MPI_File_write_at_all()
-  5.2           89          103    0.333333     331.556     310490 MPI_Init()
-  2.8           56           56     3413.33           0         17 MPI_Barrier()
-  2.0            1           39     166.667     1333.33        238 defineHDF5Array 
-  1.7           11           34     166.667     1675.33        207 hid_t H5Dcreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t, hid_t) C
-  1.7           34           34        4618           0          7 MPI_Bcast()
-  1.6           31           31        6680           0          5 MPI_Allreduce()
-  1.4           27           27       20000           0          1 MPI_Type_free()
-  1.3           26           26     3500.33           0          8 hid_t H5Pcreate(hid_t) C
-  1.2           23           24     10500.7     1.66667          2 herr_t H5open() C
-  1.2           23           23     3500.33    0.333333          7 herr_t H5Pclose(hid_t) C
-  1.0           20           20     16666.7           0          1 MPI_Type_commit()
-  0.9       0.0129           18    0.333333    0.333333      54356 openStream 
-  0.9            1           18    0.333333     2.33333      54318 hdf5Stream 
-  0.8           16           16     6833.33           0          2 herr_t H5Sclose(hid_t) C
-  0.8           15           15     12500.7           0          1 MPI_Status_set_elements()
-  0.8           14           15     818.722     818.722         19 MPI_File_write_at()
-  0.5           10           10     3333.33           0          3 hid_t H5Dget_space(hid_t) C
-  0.5            9            9     6666.67           0          1 MPI_Type_create_struct()
-  0.4            8            8     3333.33           0          3 herr_t H5Pset_dxpl_mpio(hid_t, H5FD_mpio_xfer_t) C
-  0.4            7            7        3500           0          2 hid_t H5Screate_simple(int, const hsize_t *, const hsize_t *) C
-  0.4            7            7     3547.22           0          2 fwrite()
-  0.4            7            7     3333.33           0          2 MPI_Type_create_hindexed()
-  0.3            6            6     88.2778           0         78 write()
-  0.3            6            6     3333.33           0          2 herr_t H5Sselect_hyperslab(hid_t, H5S_seloper_t, const hsize_t *, const hsize_t *, const hsize_t *, const hsize_t *) C
-  0.3            6            6     3333.33           0          2 MPI_Type_contiguous()
-  0.3        0.293            5    0.333333     333.667      17223 Close 
-  0.3            5            5     3333.33           0          2 fillArray 
-  0.3            5            5     3333.33           0          2 MPI_Type_vector()
-  0.3            5            5     3333.33           0          2 MPI_Type_create_hvector()
-  0.2       0.0939            4    0.333333     2.38889      12128 hid_t H5Fcreate(const char *, unsigned int, hid_t, hid_t) C
-  0.2            1            3    0.333333     80.8889      11344 herr_t H5Fclose(hid_t) C
-  0.2            3            3    0.333333         1.5      10982 MPI_File_open()
-  0.2            3            3     111.111           0         29 fopen()
-  0.1            2            2     3333.33           0          1 MPI_Type_get_extent()
-  0.1            1            1     166.667           0          8 herr_t H5Dclose(hid_t) C
-  0.1            1            1     23.8889           0         50 open()
-  0.1            1            1     81.2222           0         12 read()
-  0.0        0.877        0.877     166.667           0          5 herr_t H5Pset_chunk(hid_t, int, const hsize_t *) C
-  0.0        0.857        0.857    0.333333           0       2572 MPI_Finalize()
-  0.0        0.707        0.707     23.1111           0         31 close()
-  0.0        0.622        0.687           1     2.83333        687 MPI_Comm_dup()
-  0.0        0.498        0.498     4.77778           0        104 fopen64()
-  0.0        0.497        0.497           1           0        497 socket()
-  0.0        0.262        0.262     18.8333           0         14 fclose()
-  0.0       0.0187        0.249    0.333333     1.33333        748 herr_t H5Pset_fapl_mpio(hid_t, MPI_Comm, MPI_Info) C
-  0.0        0.204        0.226    0.333333    0.944444        677 MPI_Comm_split()
-  0.0         0.18         0.18    0.666667           0        270 MPI_Comm_free()
-  0.0        0.167        0.167    0.888889           0        188 fseek()
-  0.0        0.143        0.153    0.333333    0.333333        459 MPI_File_close()
-  0.0        0.107        0.107     3.33333           0         32 writev()
-  0.0       0.0754       0.0754           3           0         25 fscanf()
-  0.0       0.0715       0.0715    0.666667           0        107 recv()
-  0.0       0.0289       0.0289    0.666667           0         43 pthread_create
-  0.0       0.0251       0.0251    0.333333           0         75 connect()
-  0.0       0.0193       0.0193    0.333333           0         58 send()
-  0.0       0.0147       0.0147           1           0         15 MPI_Comm_rank()
-  0.0       0.0139       0.0139    0.666667    0.333333         21 hid_t H5FD_sec2_init() C
-  0.0       0.0135       0.0135           1           0         14 hid_t H5FD_mpio_init() C
-  0.0       0.0126       0.0126     2.66667           0          5 lseek64()
-  0.0       0.0125       0.0125    0.666667           0         19 MPI_Finalized()
-  0.0      0.00878       0.0117    0.111111    0.222222        106 MPI_File_get_size()
-  0.0       0.0117       0.0117    0.666667           0         18 MPI_Comm_set_errhandler()
-  0.0       0.0107       0.0107    0.666667           0         16 MPI_Comm_size()
-  0.0       0.0085       0.0085    0.333333           0         26 rewind()
-  0.0        0.008        0.008    0.333333           0         24 MPI_Comm_set_attr()
-  0.0      0.00661      0.00661    0.333333           0         20 MPI_Comm_create_keyval()
-  0.0      0.00644      0.00644    0.333333           0         19 herr_t H5check_version(unsigned int, unsigned int, unsigned int) C
-  0.0      0.00561      0.00561    0.333333           0         17 MPI_Comm_free_keyval()
-  0.0      0.00556      0.00556    0.333333           0         17 createGroup 
-  0.0      0.00294      0.00294    0.222222           0         13 lseek()
-  0.0            0            0    0.666667     19.8333          0 progress_engine 
+100.0        0.269     2:11.182           1     30.0069  131182492 .TAU application
+100.0          669     2:11.182    0.333333     56.4931  393546073 main 
+ 99.0           27     2:09.915     6.66667     7033.06   19487256 Write 
+ 96.0           33     2:05.907     3333.33     43333.3      37772 putHDF5Array 
+ 52.7        3,280     1:09.070     3333.33     48092.2      20721 herr_t H5Dset_extent(hid_t, const hsize_t *) C
+ 45.6       59,742       59,760     6666.67       10000       8964 MPI_File_write_at_all()
+ 43.7       57,305       57,305     13333.3           0       4298 MPI_File_set_view()
+ 43.2        2,324       56,688     3333.33       56891      17006 herr_t H5Dwrite(hid_t, hid_t, hid_t, hid_t, hid_t, const void *) C
+  3.0            1        3,920     166.667     1333.33      23521 defineHDF5Array 
+  3.0           28        3,914     166.667     1694.64      23489 hid_t H5Dcreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t, hid_t) C
+  2.3        2,974        2,974     3636.33           0        818 MPI_Barrier()
+  2.2        2,920        2,920      161.92      161.92      18037 MPI_File_write_at()
+  0.8        1,006        1,006        9798           0        103 MPI_Bcast()
+  0.3          311          335    0.333333      384.09    1007786 MPI_Init()
+  0.1       0.0118          186    0.333333    0.333333     559586 openStream 
+  0.1            5          186    0.333333     2.33333     559550 hdf5Stream 
+  0.1           91           91        6680           0         14 MPI_Allreduce()
+  0.1       0.0971           85    0.333333     2.33681     255940 hid_t H5Fcreate(const char *, unsigned int, hid_t, hid_t) C
+  0.1           82           84    0.333333     1.29167     254585 MPI_File_open()
+  0.1           79           79           1     2.83333      79089 MPI_Comm_dup()
+  0.1       0.0205           78    0.333333     1.33333     235640 herr_t H5Pset_fapl_mpio(hid_t, MPI_Comm, MPI_Info) C
+  0.1         0.18           69    0.333333     333.667     209638 Close 
+  0.1            1           67    0.333333     4.45486     203497 herr_t H5Fclose(hid_t) C
+  0.0           29           29       20000           0          1 MPI_Type_free()
+  0.0           28           28     10500.7     1.66667          3 herr_t H5open() C
+  0.0           28           28     3500.33           0          8 hid_t H5Pcreate(hid_t) C
+  0.0           28           28     16587.7           0          2 MPI_Status_set_elements()
+  0.0           25           26     3500.33    0.333333          7 herr_t H5Pclose(hid_t) C
+  0.0           21           21     16666.7           0          1 MPI_Type_commit()
+  0.0           16           16     139.979           0        120 write()
+  0.0           16           16     6833.33           0          2 herr_t H5Sclose(hid_t) C
+  0.0           11           11     3333.33           0          3 hid_t H5Dget_space(hid_t) C
+  0.0           10           10     6666.67           0          2 MPI_Type_create_struct()
+  0.0            9            9     3333.33           0          3 herr_t H5Pset_dxpl_mpio(hid_t, H5FD_mpio_xfer_t) C
+  0.0            8            8     3333.33           0          3 MPI_Type_create_hindexed()
+  0.0            8            8        3500           0          2 hid_t H5Screate_simple(int, const hsize_t *, const hsize_t *) C
+  0.0            6            6     3333.33           0          2 herr_t H5Sselect_hyperslab(hid_t, H5S_seloper_t, const hsize_t *, const hsize_t *, const hsize_t *, const hsize_t *) C
+  0.0            6            6     3333.33           0          2 MPI_Type_contiguous()
+  0.0            5            5     3333.33           0          2 MPI_Type_create_hvector()
+  0.0            5            5     3333.33           0          2 MPI_Type_vector()
+  0.0            5            5     3333.33           0          2 fillArray 
+  0.0            3            3    0.333333           0      11384 MPI_Finalize()
+  0.0            3            3     23.6285           0        135 open()
+  0.0            3            3     111.062           0         27 fopen()
+  0.0            2            2     3333.33           0          1 MPI_Type_get_extent()
+  0.0            1            1     166.667           0          9 herr_t H5Dclose(hid_t) C
+  0.0            1            1     83.3542           0         14 read()
+  0.0            1            1      23.059           0         44 close()
+  0.0        0.902        0.902     166.667           0          5 herr_t H5Pset_chunk(hid_t, int, const hsize_t *) C
+  0.0        0.592        0.592     3.73611           0        158 fopen64()
+  0.0        0.521        0.521     222.118           0          2 fwrite()
+  0.0        0.133        0.464    0.333333    0.333333       1391 MPI_File_close()
+  0.0        0.401        0.401           1           0        401 socket()
+  0.0        0.297        0.318    0.333333    0.944444        953 MPI_Comm_split()
+  0.0        0.228        0.228     17.7951           0         13 fclose()
+  0.0        0.187        0.187    0.666667           0        280 MPI_Comm_free()
+  0.0        0.113        0.113     3.33333           0         34 writev()
+  0.0     0.000222         0.11  0.00694444   0.0138889      15804 MPI_File_get_size()
+  0.0         0.11         0.11   0.0138889           0       7886 lseek()
+  0.0       0.0763       0.0763           3           0         25 fscanf()
+  0.0       0.0534       0.0534    0.666667           0         80 recv()
+  0.0       0.0318       0.0318    0.333333           0         95 connect()
+  0.0       0.0278       0.0278    0.666667           0         42 pthread_create
+  0.0       0.0207       0.0207    0.333333           0         62 send()
+  0.0       0.0185       0.0185    0.888889           0         21 fseek()
+  0.0       0.0164       0.0164           1           0         16 hid_t H5FD_mpio_init() C
+  0.0       0.0143       0.0143           1           0         14 MPI_Comm_rank()
+  0.0       0.0138       0.0138    0.666667    0.333333         21 hid_t H5FD_sec2_init() C
+  0.0        0.013        0.013    0.666667           0         20 MPI_Comm_set_errhandler()
+  0.0       0.0124       0.0124    0.666667           0         19 MPI_Comm_size()
+  0.0       0.0119       0.0119     2.66667           0          4 lseek64()
+  0.0       0.0114       0.0114    0.666667           0         17 MPI_Finalized()
+  0.0      0.00874      0.00874    0.333333           0         26 rewind()
+  0.0      0.00725      0.00725    0.333333           0         22 herr_t H5check_version(unsigned int, unsigned int, unsigned int) C
+  0.0       0.0069       0.0069    0.333333           0         21 MPI_Comm_set_attr()
+  0.0      0.00674      0.00674    0.333333           0         20 MPI_Comm_create_keyval()
+  0.0      0.00571      0.00571    0.333333           0         17 createGroup 
+  0.0      0.00443      0.00443    0.333333           0         13 MPI_Comm_free_keyval()
+  0.0            0            0    0.666667     22.5764          0 progress_engine
 ```
 
 Here is a ParaProf view of the same data:
@@ -282,86 +280,86 @@ FUNCTION SUMMARY (mean):
 %Time    Exclusive    Inclusive       #Call      #Subrs  Inclusive Name
               msec   total msec                          usec/call 
 ---------------------------------------------------------------------------------------
-100.0      -0.0523        1,945           1          30    1945327 .TAU application
-100.0          670        1,945    0.333333     695.167    5835534 main 
- 60.9        0.241        1,185     6.66667     6.66667     177809 Write 
- 60.9           29        1,185     6.66667     9748.89     177773 writeADIOS 
- 53.9           47        1,048     3333.33       36673        315 putADIOSArray 
- 42.1           46          819     3333.33     33333.3        246 herr_t H5Dwrite(hid_t, hid_t, hid_t, hid_t, hid_t, const void *) C
- 40.4          751          786     34027.3     33333.7         23 MPI_File_write_at()
-  5.4           95          105     3333.33     400.389         32 hid_t H5Dcreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t, hid_t) C
-  2.9           45           57    0.333333     327.278     171008 MPI_Init()
-  2.7           51           51          15           0       3462 MPI_Barrier()
-  2.2           32           43     6.66667     6333.33       6461 IO::GetAvailableVariables
-  1.8           34           34     33333.7           0          1 MPI_Status_set_elements() [THROTTLED]
-  1.0           19           19     6666.67           0          3 hid_t H5Screate_simple(int, const hsize_t *, const hsize_t *) C
-  0.9           16           16        6667           0          2 herr_t H5Sclose(hid_t) C
-  0.8            7           15    0.333333     309.944      46179 herr_t H5Fclose(hid_t) C
-  0.7       0.0132           13    0.333333    0.333333      41264 openStream 
-  0.7       0.0133           13    0.333333    0.333333      41225 adiosStream 
-  0.7        0.355           13    0.333333          10      41185 IO::Open
-  0.7           13           13        6500           0          2 IO::InquireVariable
-  0.6           11           11     3333.33           0          3 herr_t H5Dclose(hid_t) C
-  0.6           11           11     1.33333     3.77778       8495 MPI_Comm_dup()
-  0.5            8            8     3333.33           0          3 hid_t H5Dget_space(hid_t) C
-  0.4            8            8     3546.83           0          2 fwrite()
-  0.4            7            7     88.1667           0         88 write()
-  0.3            6            6     3333.33           0          2 herr_t H5Sselect_hyperslab(hid_t, H5S_seloper_t, const hsize_t *, const hsize_t *, const hsize_t *, const hsize_t *) C
-  0.3            5            5     3333.33           0          2 fillArray 
-  0.3            4            4     3167.67           0          2 IO::other
-  0.2            4            4        3337           0          1 herr_t H5open() C
-  0.1       0.0938            2    0.333333     2.38889       6055 hid_t H5Fcreate(const char *, unsigned int, hid_t, hid_t) C
-  0.1            1            1     13.3333           0        139 MPI_Allreduce()
-  0.1            1            1    0.333333         1.5       4917 MPI_File_open()
-  0.1            1            1     110.222           0         12 fopen()
-  0.1        0.569            1     166.667     166.667          8 defineADIOSArray 
-  0.0         0.85         0.85    0.333333           0       2549 MPI_Finalize()
-  0.0        0.747        0.747     23.8889           0         31 open()
-  0.0        0.695        0.695     166.667           0          4 IO::DefineVariable
-  0.0        0.647        0.647     23.4444           0         28 close()
-  0.0        0.625        0.625     8.33333           0         75 MPI_Bcast()
-  0.0        0.385        0.385           1           0        385 socket()
-  0.0       0.0176        0.331    0.333333     1.33333        992 herr_t H5Pset_fapl_mpio(hid_t, MPI_Comm, MPI_Info) C
-  0.0        0.311        0.311     6.66667           0         47 hid_t H5Gcreate2(hid_t, const char *, hid_t, hid_t, hid_t) C
-  0.0        0.275        0.296    0.333333    0.944444        889 MPI_Comm_split()
-  0.0        0.252        0.292    0.666667     1.66667        439 hid_t H5Tcreate(H5T_class_t, size_t) C
-  0.0        0.262        0.262           1           0        262 MPI_Comm_free()
-  0.0        0.257        0.257     4.83333           0         53 fopen64()
-  0.0        0.231        0.231          18           0         13 fclose()
-  0.0        0.206        0.216    0.333333    0.333333        648 MPI_File_close()
-  0.0        0.152        0.152          28           0          5 read()
-  0.0        0.116        0.116    0.333333           0        347 connect()
-  0.0        0.114        0.114     3.33333           0         34 writev()
-  0.0       0.0221         0.11    0.666667    0.333333        164 herr_t H5Pclose(hid_t) C
-  0.0       0.0747       0.0747           3           0         25 fscanf()
-  0.0       0.0478       0.0478           7           0          7 IO::GetAvailableAttributes
-  0.0       0.0328       0.0328     6.66667           0          5 herr_t H5Gclose(hid_t) C
-  0.0       0.0255       0.0255    0.666667           0         38 pthread_create
-  0.0       0.0224       0.0224     1.66667           0         13 MPI_Finalized()
-  0.0       0.0223       0.0223     2.33333           0         10 MPI_Comm_rank()
+100.0      -0.0617     2:56.588           1          30  176588422 .TAU application
+100.0          669     2:56.588    0.333333     62.5104  529764837 main 
+ 99.3        0.248     2:55.407     6.66667     6.66667   26311055 Write 
+ 99.3           27     2:55.406     6.66667     7053.06   26311018 writeADIOS 
+ 91.3           49     2:41.184     3333.33       36673      48355 putADIOSArray 
+ 85.8     2:31.549     2:31.597     33376.7     33333.7       4542 MPI_File_write_at()
+ 85.5           54     2:30.943     3333.33     33333.3      45283 herr_t H5Dwrite(hid_t, hid_t, hid_t, hid_t, hid_t, const void *) C
+  8.0       14,086       14,086     13.3333           0    1056450 MPI_Allreduce()
+  5.7          100       10,110     3333.33     38.1493       3033 hid_t H5Dcreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t, hid_t) C
+  5.5        9,693        9,693          15           0     646222 MPI_Barrier()
+  0.2            7          344    0.333333      21.559    1032517 herr_t H5Fclose(hid_t) C
+  0.1          119          141    0.333333     380.267     425839 MPI_Init()
+  0.0           47           47     33333.7           0          1 MPI_Status_set_elements() [THROTTLED]
+  0.0           32           42     6.66667     6333.33       6423 IO::GetAvailableVariables
+  0.0       0.0122           22    0.333333    0.333333      66507 openStream 
+  0.0       0.0128           22    0.333333    0.333333      66471 adiosStream 
+  0.0        0.587           22    0.333333          10      66432 IO::Open
+  0.0           19           19     6666.67           0          3 hid_t H5Screate_simple(int, const hsize_t *, const hsize_t *) C
+  0.0           18           18        6667           0          3 herr_t H5Sclose(hid_t) C
+  0.0           17           17     139.948           0        121 write()
+  0.0           14           14     1.33333     3.77778      11094 MPI_Comm_dup()
+  0.0           13           13        6500           0          2 IO::InquireVariable
+  0.0           12           12     3333.33           0          4 herr_t H5Dclose(hid_t) C
+  0.0            9            9     3333.33           0          3 hid_t H5Dget_space(hid_t) C
+  0.0       0.0987            6    0.333333     2.33681      20614 hid_t H5Fcreate(const char *, unsigned int, hid_t, hid_t) C
+  0.0            3            6    0.333333     1.29167      19223 MPI_File_open()
+  0.0            6            6     3333.33           0          2 herr_t H5Sselect_hyperslab(hid_t, H5S_seloper_t, const hsize_t *, const hsize_t *, const hsize_t *, const hsize_t *) C
+  0.0            5            5     3333.33           0          2 fillArray 
+  0.0            5            5        3337           0          2 herr_t H5open() C
+  0.0            4            4     3167.67           0          2 IO::other
+  0.0            3            3     24.0035           0        162 open()
+  0.0            3            3     8.33333           0        407 MPI_Bcast()
+  0.0            2            2      110.17           0         22 fopen()
+  0.0            2            2    0.333333           0       6461 MPI_Finalize()
+  0.0       0.0186            1    0.333333     1.33333       4343 herr_t H5Pset_fapl_mpio(hid_t, MPI_Comm, MPI_Info) C
+  0.0        0.503            1     166.667     166.667          7 defineADIOSArray 
+  0.0        0.745        0.745     23.3924           0         32 close()
+  0.0         0.61         0.61     166.667           0          4 IO::DefineVariable
+  0.0        0.522        0.522           1           0        522 socket()
+  0.0        0.507        0.507     221.677           0          2 fwrite()
+  0.0         0.39        0.411    0.333333    0.944444       1232 MPI_Comm_split()
+  0.0        0.359        0.359     6.66667           0         54 hid_t H5Gcreate2(hid_t, const char *, hid_t, hid_t, hid_t) C
+  0.0        0.285        0.356    0.333333    0.333333       1069 MPI_File_close()
+  0.0        0.246        0.284    0.666667     1.66667        426 hid_t H5Tcreate(H5T_class_t, size_t) C
+  0.0        0.268        0.268           1           0        268 MPI_Comm_free()
+  0.0        0.215        0.215     16.9062           0         13 fclose()
+  0.0        0.192        0.192    0.666667           0        288 recv()
+  0.0        0.155        0.155          28           0          6 read()
+  0.0        0.154        0.154     3.73958           0         41 fopen64()
+  0.0       0.0245        0.114    0.666667    0.333333        171 herr_t H5Pclose(hid_t) C
+  0.0        0.112        0.112     3.33333           0         34 writev()
+  0.0        0.076        0.076           3           0         25 fscanf()
+  0.0        0.051        0.051           7           0          7 IO::GetAvailableAttributes
+  0.0       0.0381       0.0381     6.66667           0          6 herr_t H5Gclose(hid_t) C
+  0.0       0.0282       0.0282    0.333333           0         85 connect()
+  0.0       0.0262       0.0262    0.666667           0         39 pthread_create
+  0.0     0.000267       0.0256  0.00694444   0.0138889       3686 MPI_File_get_size()
+  0.0       0.0253       0.0253   0.0138889           0       1824 lseek()
+  0.0       0.0232       0.0232     1.66667           0         14 MPI_Finalized()
+  0.0       0.0218       0.0218     2.33333           0          9 MPI_Comm_rank()
   0.0       0.0201       0.0201    0.333333           0         60 send()
-  0.0       0.0168       0.0168    0.666667           0         25 recv()
-  0.0       0.0165       0.0165           1           0         16 MPI_Comm_size()
-  0.0       0.0164       0.0164    0.333333           0         49 hid_t H5Acreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t) C
-  0.0       0.0147       0.0147    0.666667           0         22 hid_t H5Pcreate(hid_t) C
-  0.0       0.0143       0.0143           1           0         14 hid_t H5FD_mpio_init() C
-  0.0        0.014        0.014    0.666667    0.333333         21 hid_t H5FD_sec2_init() C
-  0.0       0.0128       0.0128    0.666667           0         19 MPI_Comm_set_errhandler()
-  0.0       0.0122       0.0122     2.66667           0          5 lseek64()
-  0.0      0.00872       0.0108    0.111111    0.222222         98 MPI_File_get_size()
-  0.0       0.0102       0.0102    0.333333           0         31 createGroup 
-  0.0      0.00928      0.00928     1.33333           0          7 herr_t H5Tinsert(hid_t, const char *, size_t, hid_t) C
-  0.0      0.00906      0.00906    0.333333           0         27 rewind()
-  0.0      0.00811      0.00811    0.333333           0         24 hid_t H5Screate(H5S_class_t) C
-  0.0      0.00794      0.00794    0.333333           0         24 herr_t H5Awrite(hid_t, hid_t, const void *) C
-  0.0      0.00728      0.00728    0.333333           0         22 MPI_Comm_create_keyval()
-  0.0      0.00717      0.00717    0.333333           0         22 MPI_Comm_set_attr()
-  0.0      0.00711      0.00711    0.666667           0         11 size_t H5Tget_size(hid_t) C
-  0.0      0.00683      0.00683    0.333333           0         20 herr_t H5Aclose(hid_t) C
-  0.0      0.00661      0.00661    0.333333           0         20 herr_t H5check_version(unsigned int, unsigned int, unsigned int) C
-  0.0      0.00528      0.00528    0.333333           0         16 MPI_Comm_free_keyval()
-  0.0      0.00211      0.00211    0.222222           0         10 lseek()
-  0.0            0            0    0.666667     19.7222          0 progress_engine
+  0.0       0.0197       0.0197    0.333333           0         59 hid_t H5Acreate2(hid_t, const char *, hid_t, hid_t, hid_t, hid_t) C
+  0.0       0.0172       0.0172           1           0         17 MPI_Comm_size()
+  0.0       0.0167       0.0167           1           0         17 hid_t H5FD_mpio_init() C
+  0.0       0.0154       0.0154    0.666667           0         23 hid_t H5Pcreate(hid_t) C
+  0.0       0.0137       0.0137    0.666667    0.333333         21 hid_t H5FD_sec2_init() C
+  0.0       0.0131       0.0131    0.666667           0         20 MPI_Comm_set_errhandler()
+  0.0       0.0128       0.0128    0.333333           0         38 createGroup 
+  0.0       0.0124       0.0124     2.66667           0          5 lseek64()
+  0.0       0.0105       0.0105     1.33333           0          8 herr_t H5Tinsert(hid_t, const char *, size_t, hid_t) C
+  0.0      0.00914      0.00914    0.333333           0         27 rewind()
+  0.0      0.00784      0.00784    0.666667           0         12 size_t H5Tget_size(hid_t) C
+  0.0       0.0073       0.0073    0.333333           0         22 herr_t H5check_version(unsigned int, unsigned int, unsigned int) C
+  0.0      0.00725      0.00725    0.333333           0         22 herr_t H5Awrite(hid_t, hid_t, const void *) C
+  0.0      0.00687      0.00687    0.333333           0         21 MPI_Comm_set_attr()
+  0.0      0.00682      0.00682    0.333333           0         20 hid_t H5Screate(H5S_class_t) C
+  0.0      0.00681      0.00681    0.333333           0         20 MPI_Comm_create_keyval()
+  0.0      0.00589      0.00589    0.333333           0         18 herr_t H5Aclose(hid_t) C
+  0.0      0.00439      0.00439    0.333333           0         13 MPI_Comm_free_keyval()
+  0.0            0            0    0.666667     22.5451          0 progress_engine 
 ```
 
 Here is a ParaProf view of the same data:
@@ -379,63 +377,63 @@ FUNCTION SUMMARY (mean):
 %Time    Exclusive    Inclusive       #Call      #Subrs  Inclusive Name
               msec   total msec                          usec/call 
 ---------------------------------------------------------------------------------------
-100.0      0.00117        1,018           1          30    1018370 .TAU application
-100.0          670        1,018    0.333333     692.167    3054651 main 
- 19.2       0.0504          195     6.66667     6.66667      29302 Write 
- 19.2           23          195     6.66667     9748.89      29295 writeADIOS 
- 13.6          120          138    0.333333     327.611     416320 MPI_Init()
-  4.5           46           46           7           0       6592 MPI_Barrier()
-  4.2           31           42     6.66667     6333.33       6374 IO::GetAvailableVariables
-  3.7       0.0551           37     6.66667     13.3333       5625 BP4Writer::EndStep
-  3.1           21           32     6.66667     6666.67       4804 BP4Writer::PerformPuts
-  2.5           19           25     3333.33     3333.33          8 putADIOSArray 
-  1.7           16           16     9833.33           0          2 IO::InquireVariable
-  1.0       0.0136           10    0.333333    0.333333      30746 openStream 
-  1.0       0.0147           10    0.333333    0.333333      30706 adiosStream 
-  1.0        0.022           10    0.333333     2.33333      30662 IO::Open
-  1.0           10           10    0.666667     1.88889      15107 MPI_Comm_dup()
-  1.0            9            9        6501           0          2 IO::other
-  0.8            8            8        97.5           0         85 write()
-  0.8            8            8     110.222           0         73 fopen()
-  0.8            7            7     3546.83           0          2 fwrite()
-  0.7            7            7     13.3333           0        566 MPI_Allreduce()
-  0.5        0.134            5     6.66667     13.3333        813 BP4Writer::Flush
+100.0      -0.0604        1,088           1          30    1088226 .TAU application
+100.0          669        1,088    0.333333     59.5104    3264254 main 
+ 26.3         0.05          286     6.66667     6.66667      42926 Write 
+ 26.3           20          286     6.66667     7053.06      42919 writeADIOS 
+  9.0           97           97     13.3333           0       7317 MPI_Allreduce()
+  7.3           56           79    0.333333     380.326     238466 MPI_Init()
+  5.3           57           57           7           0       8225 MPI_Barrier()
+  3.9           31           42     6.66667     6333.33       6356 IO::GetAvailableVariables
+  3.6       0.0549           38     6.66667     13.3333       5824 BP4Writer::EndStep
+  2.9           21           31     6.66667     6666.67       4789 BP4Writer::PerformPuts
+  2.5        0.012           26    0.333333    0.333333      80672 openStream 
+  2.5       0.0125           26    0.333333    0.333333      80636 adiosStream 
+  2.5       0.0267           26    0.333333     2.33333      80598 IO::Open
+  2.3           19           24     3333.33     3333.33          7 putADIOSArray 
+  2.0           21           21    0.333333           0      64761 MPI_Finalize()
+  1.7           18           18     146.785           0        126 write()
+  1.5           16           16     9833.33           0          2 IO::InquireVariable
+  1.3       0.0881           14    0.333333     1.01042      43154 BP4Writer::Open
+  1.2           12           12     22.2049           0        575 open()
+  1.2           12           12    0.666667     1.88889      19103 MPI_Comm_dup()
+  0.9            9            9        6501           0          2 IO::other
+  0.6        0.137            6     6.66667     13.3333       1027 BP4Writer::Flush
   0.5            5            5     3333.33           0          2 fillArray 
-  0.5            2            4           7        63.5        667 BP4Writer::WriteCollectiveMetadataFile
-  0.2            2            2           7           0        306 MPI_Gatherv()
-  0.1        0.577            1     166.667     166.667          8 defineADIOSArray 
-  0.1        0.875        0.875     22.0556           0         40 open()
-  0.1        0.771        0.771    0.333333           0       2313 MPI_Finalize()
-  0.1        0.698        0.698     166.667           0          4 IO::DefineVariable
-  0.1        0.645        0.645        22.5           0         29 close()
-  0.1       0.0737        0.635           7     6.66667         91 BP4Writer::WriteData
-  0.0        0.452        0.452           1           0        452 socket()
-  0.0       0.0746        0.364    0.333333     1.16667       1093 BP4Writer::Open
-  0.0        0.292        0.292           7           0         42 MPI_Gather()
-  0.0        0.259         0.28    0.333333    0.944444        840 MPI_Comm_split()
-  0.0        0.274        0.274    0.666667           0        411 MPI_Bcast()
-  0.0        0.224        0.224     18.0556           0         12 fclose()
-  0.0        0.221        0.221          37           0          6 read()
-  0.0        0.207        0.207     4.88889           0         42 fopen64()
-  0.0       0.0157        0.117    0.333333     1.44444        352 BP4Writer::Close
-  0.0         0.11         0.11     3.38889           0         32 writev()
-  0.0       0.0903       0.0903    0.333333           0        271 MPI_Comm_free()
-  0.0       0.0859       0.0859           3           0         29 fscanf()
-  0.0       0.0733       0.0733     36.3333           0          2 MPI_Comm_rank()
-  0.0       0.0134       0.0728    0.333333     1.83333        218 BP4Writer::WriteProfilingJSONFile
-  0.0       0.0354       0.0354     14.3333           0          2 MPI_Comm_size()
-  0.0       0.0262       0.0262    0.666667           0         39 pthread_create
-  0.0       0.0228       0.0228     6.66667           0          3 BP4Writer::BeginStep
-  0.0       0.0212       0.0212    0.333333           0         64 connect()
-  0.0       0.0197       0.0197    0.333333           0         59 send()
-  0.0       0.0184       0.0184    0.666667           0         28 recv()
-  0.0       0.0166       0.0166     1.33333           0         12 MPI_Finalized()
-  0.0       0.0124       0.0124     2.66667           0          5 lseek64()
-  0.0       0.0104       0.0104    0.333333           0         31 createGroup 
-  0.0      0.00883      0.00883    0.333333           0         27 rewind()
-  0.0      0.00317      0.00317     1.11111           0          3 BP4Writer::PopulateMetadataIndexFileContent
-  0.0      0.00122      0.00122    0.111111           0         11 lseek()
-  0.0            0            0    0.666667     20.0556          0 progress_engine 
+  0.5            1            5           7     60.2188        730 BP4Writer::WriteCollectiveMetadataFile
+  0.3            2            2           7           0        429 MPI_Gatherv()
+  0.3       0.0149            2    0.333333     1.34028       8775 BP4Writer::Close
+  0.2            2            2      110.17           0         23 fopen()
+  0.2            2            2           7           0        363 MPI_Gather()
+  0.2       0.0131            2    0.333333     1.67708       6527 BP4Writer::WriteProfilingJSONFile
+  0.1       0.0725            1           7     6.66667        230 BP4Writer::WriteData
+  0.1            1            1     22.3958           0         61 close()
+  0.1        0.493            1     166.667     166.667          7 defineADIOSArray 
+  0.1        0.677        0.697    0.333333    0.944444       2092 MPI_Comm_split()
+  0.1        0.601        0.601     166.667           0          4 IO::DefineVariable
+  0.0        0.499        0.499           1           0        499 socket()
+  0.0        0.492        0.492     221.677           0          2 fwrite()
+  0.0        0.377        0.377    0.666667           0        566 MPI_Bcast()
+  0.0         0.22         0.22     3.74306           0         59 fopen64()
+  0.0        0.213        0.213     16.9097           0         13 fclose()
+  0.0        0.208        0.208     32.6562           0          6 read()
+  0.0        0.131        0.131    0.666667           0        197 recv()
+  0.0         0.11         0.11     3.33681           0         33 writev()
+  0.0        0.107        0.107    0.333333           0        320 MPI_Comm_free()
+  0.0       0.0761       0.0761           3           0         25 fscanf()
+  0.0       0.0687       0.0687     36.3333           0          2 MPI_Comm_rank()
+  0.0       0.0357       0.0357     14.3333           0          2 MPI_Comm_size()
+  0.0       0.0276       0.0276    0.333333           0         83 connect()
+  0.0       0.0263       0.0263    0.666667           0         39 pthread_create
+  0.0         0.02         0.02    0.333333           0         60 send()
+  0.0       0.0183       0.0183     6.66667           0          3 BP4Writer::BeginStep
+  0.0       0.0162       0.0162     1.33333           0         12 MPI_Finalized()
+  0.0       0.0123       0.0123     2.66667           0          5 lseek64()
+  0.0       0.0101       0.0101    0.333333           0         30 createGroup 
+  0.0       0.0086       0.0086    0.333333           0         26 rewind()
+  0.0     0.000205     0.000205   0.0694444           0          3 BP4Writer::PopulateMetadataIndexFileContent
+  0.0     6.25E-05     6.25E-05  0.00694444           0          9 lseek()
+  0.0            0            0    0.666667     22.5694          0 progress_engine
 ```
 
 Here is a ParaProf view of the same data:
