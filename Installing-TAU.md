@@ -2,7 +2,7 @@
 * [Dependencies](#dependencies)
 * [Installing TAU with Spack](#installing-tau-with-spack)
 * [Installing TAU on Summit (ORNL)](#installing-tau-on-summit-ornl)
-* [Installing TAU on Cori (BNL)](#installing-tau-on-cori-bnl)
+* [Installing TAU on Cori (LBL)](#installing-tau-on-cori-lbl)
 * [Installing TAU on Theta (ANL)](#installing-tau-on-theta-anl)
 * [Installing TAU on x86_64 Linux systems](#installing-tau-on-x86_64-linux-systems)
 
@@ -181,7 +181,7 @@ module load gcc/6.4.0 papi/5.6.0 cuda/9.2
 make -j install
 ```
 
-## Installing TAU on Cori (BNL)
+## Installing TAU on Cori (LBL)
 
 TBD
 
