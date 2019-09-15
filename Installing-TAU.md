@@ -183,7 +183,33 @@ make -j install
 
 ## Installing TAU on Cori (LBL)
 
-TBD
+### Get and build PDT
+
+The default compilers on Cori are Intel 19 (as of Sept. 13, 2019).  However, we'll build PDT with the default GNU compilers in /usr/bin, which happen to be GCC 7.4 (again, as of Sept. 13, 2019).
+
+```bash
+cd $HOME/src
+wget http://tau.uoregon.edu/pdt.tgz
+tar -xzf pdt.tgz
+cd pdtoolkit-3.25.1
+./configure -GNU -prefix=/path/to/install/pdt
+make
+make install
+```
+
+### Get and build TAU
+
+TAU will be compiled with the default Intel compilers, using the Cray compiler wrappers.  However, the login-node tools will be compiled with GCC (because we built PDT with GCC).
+
+```
+module unload darshan
+module load papi/5.6.0.6
+cd $HOME/src
+git clone https://github.com/UO-OACISS/tau2.git
+cd tau2
+./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=/opt/cray/pe/papi/5.6.0.6 -pthread -mpi -iowrapper -cc=icc -c++=icpc -fortran=intel -prefix=/path/to/install/tau -pdt=/path/to/install/pdt/GNU -pdt_c++=g++
+make -j install
+```
 
 ## Installing TAU on Theta (ANL)
 
