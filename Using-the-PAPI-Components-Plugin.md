@@ -6,6 +6,28 @@ This plugin will use whatever components have been configured with PAPI (see htt
 
 ## Installation
 
+### Installing PAPI 5.7 with component support
+
+To use the components supported by PAPI, one needs to configure PAPI with the component support.  In this example, we'll use lmsensors, nvml and net.  This example uses the GCC compilers.
+
+```bash
+cd $HOME/src
+wget http://icl.utk.edu/projects/papi/downloads/papi-5.7.0.tar.gz
+tar -xzf papi-5.7.0.tar.gz
+cd papi-5.7.0/src
+module load cuda/9.2.148 gcc/8.1.1
+./configure --prefix=/path/to/papi/installation --with-components="nvml lmsensors net"
+make
+make install
+```
+
+### Installing TAU
+
+Full instructions for installing TAU are at []().  Briefly, to configure and build TAU with the specified PAPI build, do:
+
+```bash
+./configure -papi=/path/to/papi/installation ...
+```
 ## Usage
 
 ## Filtering
