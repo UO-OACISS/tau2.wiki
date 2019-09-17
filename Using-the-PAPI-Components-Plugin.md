@@ -35,6 +35,40 @@ make -j install
 
 ## Usage
 
+Full instructions for running `tau_exec` are at [https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau](https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau).  In order to use the PAPI component plugin, add the `-papi_components` plugin flag.
+
 ## Filtering
+
+By default, hundreds or thousands of counters are collected, depending on availability.  To filter this set of events, a JSON configuration file can be used.  An example configuration file would look like:
+
+```json
+{
+  "/proc/stat": {
+    "comment": "This will exclude all core-specific readings.",
+    "exclude": ["^cpu[0-9]+.*"]
+  },
+  "/proc/meminfo": {
+    "comment": "This will include three readings.",
+    "include": [".*MemAvailable.*", ".*MemFree.*", ".*MemTotal.*"]
+  },
+  "/proc/net/dev": {
+    "comment": "This will include only the first ethernet device.",
+    "include": [".*eno1.*"]
+  },
+  "lmsensors": {
+    "comment": "This will include all power readings.",
+    "include": [".*power.*"]
+  },
+  "net": {
+    "comment": "This will include only the first ethernet device.",
+    "include": [".*eno1.*"]
+  },
+  "nvml": {
+    "disable": true,
+    "comment": "This will include only the utilization metrics.  The 'disable' flag is used to disable this component entirely.",
+    "include": [".*utilization.*"]
+  }
+}
+```
 
 ## Example output
