@@ -23,11 +23,16 @@ make install
 
 ### Installing TAU
 
-Full instructions for installing TAU are at []().  Briefly, to configure and build TAU with the specified PAPI build, do:
+Full instructions for installing TAU are at [https://github.com/UO-OACISS/tau2/wiki/Installing-TAU#installing-tau-on-summit-ornl](https://github.com/UO-OACISS/tau2/wiki/Installing-TAU#installing-tau-on-summit-ornl).  Briefly, to configure and build TAU with the specified PAPI build, do:
 
 ```bash
-./configure -papi=/path/to/papi/installation ...
+module unload darshan-runtime
+git clone https://github.com/UO-OACISS/tau2.git
+cd tau2
+./configure -bfd=download -dwarf=download -elf=download -unwind=download -otf=download -papi=/path/to/papi/installation -pthread -mpi -iowrapper -cuda=${OLCF_CUDA_ROOT} -prefix=/path/to/installation
+make -j install
 ```
+
 ## Usage
 
 ## Filtering
