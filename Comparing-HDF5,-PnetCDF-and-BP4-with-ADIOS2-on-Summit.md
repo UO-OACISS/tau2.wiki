@@ -466,7 +466,7 @@ jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./hdf5_500var_100steps.txt -
 
 ## HDF5 native performance:
 
-![ParaProf view of HDF5 callpath profile.](images/hdf5_study/native-treetable.svg)
+![ParaProf view of HDF5 callpath profile.](images/hdf5_study/native-treetable.svg?sanitize=true)
 
 ## ADIOS2 HDF5 Engine:
 
