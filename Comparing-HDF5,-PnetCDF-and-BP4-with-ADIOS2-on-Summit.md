@@ -441,3 +441,32 @@ Here is a ParaProf view of the same data:
 ![ParaProf view of BP4 exclusive times.](images/hdf5_study/bp4-exclusive.png)
 ![ParaProf view of BP4 nested inclusive times.](images/hdf5_study/bp4-treetable.png)
 
+# Scaling Results
+
+Update: because of a code change in ADIOS2, the ADIOS2 HDF5 engine had poor performance by default.  A few months ago, they made some changes in the code which makes HDF5 engine use "independent I/O" as a default option. to get high performance for this case, the method should use "collective I/O".
+
+Enabling the "collective I/O" for HDF5 engine is done by adding the engine parameter in the "pipe2_hdf5.xml", like this:
+
+   <io name="io_T1">
+       <engine type="HDF5">
+	  <parameter key="H5CollectiveMPIO" value="yes"/>
+       </engine>
+   </io>
+
+Here are the updated results, executed on Summit with the following configurations:
+
+```bash
+# Native HDF5
+jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./bp4_500var_100steps.txt -d 20 20 -x ./pipe2_bp4.xml -v -w -t
+# ADIOS2 HDF5 Engine
+jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./hdf5_500var_100steps.txt -d 20 20 -x ./pipe2_hdf5.xml -v -w -t
+# ADIOS2 BP4 Engine
+jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./hdf5_500var_100steps.txt -d 20 20 --hdf5 -v -w -t
+```
+
+## HDF5 native performance:
+
+
+## ADIOS2 HDF5 Engine:
+
+## ADIOS2 BP4 Engine:
