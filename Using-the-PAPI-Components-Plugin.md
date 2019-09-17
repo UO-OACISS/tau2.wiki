@@ -117,6 +117,8 @@ NumSamples   MaxValue   MinValue  MeanValue  Std. Dev.  Event Name
          4  8.539E+04  8.536E+04  8.537E+04      10.61  meminfo:MemAvailable (MB)
          4  1.932E+04  1.929E+04   1.93E+04      14.11  meminfo:MemFree (MB)
          4  1.316E+05  1.316E+05  1.316E+05          0  meminfo:MemTotal (MB)
+         4          7          0       1.75      3.031  nvml:::Quadro_GV100:device_0:gpu_utilization
+         4          0          0          0          0  nvml:::Quadro_GV100:device_0:memory_utilization
          4  1.258E+06  1.207E+06  1.245E+06  2.209E+04  program size (kB)
          3      26.23      22.03      23.79       1.78  rapl::RAPL_ENERGY_PKG (CPU Socket Power in Watts)
          4  1.096E+04       6023       9706       2127  resident set size (kB)
