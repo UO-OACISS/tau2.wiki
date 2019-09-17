@@ -447,11 +447,13 @@ Update: because of a code change in ADIOS2, the ADIOS2 HDF5 engine had poor perf
 
 Enabling the "collective I/O" for HDF5 engine is done by adding the engine parameter in the "pipe2_hdf5.xml", like this:
 
+```xml
    <io name="io_T1">
        <engine type="HDF5">
 	  <parameter key="H5CollectiveMPIO" value="yes"/>
        </engine>
    </io>
+```
 
 Here are the updated results, executed on Summit with the following configurations:
 
