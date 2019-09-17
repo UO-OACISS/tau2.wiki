@@ -464,10 +464,16 @@ jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./hdf5_500var_100steps.txt -
 jsrun -n 400 -a 1 -c 1 -r 20 ./adios_iotest -a 1 -c ./hdf5_500var_100steps.txt -d 20 20 --hdf5 -v -w -t
 ```
 
+![Comparison between methods.](images/hdf5_study/comparison.jpg)
+
 ## HDF5 native performance:
 
-![ParaProf view of HDF5 callpath profile.](images/hdf5_study/native-treetable.svg?sanitize=true)
+![ParaProf view of HDF5 callpath profile.](images/hdf5_study/native-treetable.jpg)
 
 ## ADIOS2 HDF5 Engine:
 
+![ParaProf view of HDF5 callpath profile.](images/hdf5_study/engine-treetable.jpg)
+
 ## ADIOS2 BP4 Engine:
+
+![ParaProf view of HDF5 callpath profile.](images/hdf5_study/bp4-treetable.jpg)
