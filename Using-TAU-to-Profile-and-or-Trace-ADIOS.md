@@ -84,7 +84,7 @@ Other useful arguments to `tau_exec`:
 * `-io` will enable the posix IO wrapper
 * `-cupti` will enable CUDA/CUPTI measurement _(TAU needs to be configured with `-cuda=${OLCF_CUDA_ROOT}`)_
 * `-opencl` will enable the OpenCL wrapper _(TAU needs to be configured with `-opencl=/path/to/opencl/headers`)_
-* `-papi_components` will enable a plugin to read OS/HW metrics periodically (see tau2/examples/papi_components for more information)
+* `-papi_components` will enable a plugin to read OS/HW metrics periodically (see tau2/examples/papi_components or [https://github.com/UO-OACISS/tau2/wiki/Using-the-PAPI-Components-Plugin](https://github.com/UO-OACISS/tau2/wiki/Using-the-PAPI-Components-Plugin) for more information)
 
 ## Working with measurement data
 
