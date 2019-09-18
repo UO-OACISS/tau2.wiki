@@ -82,6 +82,8 @@ Other useful arguments to `tau_exec`:
 * `-ebs` will enable sampling
 * `-memory` will enable memory usage tracking (malloc/free)
 * `-io` will enable the posix IO wrapper
+* `-cupti` will enable CUDA/CUPTI measurement _(TAU needs to be configured with `-cuda=${OLCF_CUDA_ROOT}`)_
+* `-opencl` will enable the OpenCL wrapper _(TAU needs to be configured with `-opencl=/path/to/opencl/headers`)_
 * `-papi_components` will enable a plugin to read OS/HW metrics periodically (see tau2/examples/papi_components for more information)
 
 ## Working with measurement data
