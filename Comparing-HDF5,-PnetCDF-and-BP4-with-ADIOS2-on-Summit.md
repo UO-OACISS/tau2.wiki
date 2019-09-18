@@ -170,6 +170,8 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 
 # Results
 
+_Note: **Invalid results - the ADIOS2 HDF5 engine results were misconfigured** - see [Scaling Results](#scaling-results), below.  The results in this section are retained to show the type of data that can be collected._
+
 The results show that the HDF5 implementations are dominated by calls to `MPI_File_set_view()`, `MPI_File_write_at_all()` and `MPI_File_write_at()` calls.  Here is a view comparing a profile of rank 0 from each of the three runs:
 
 ![ParaProf comparison of runs.](images/hdf5_study/comparison-inclusive.png)
