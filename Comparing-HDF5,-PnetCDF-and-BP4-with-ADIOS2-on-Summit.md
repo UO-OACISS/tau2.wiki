@@ -191,13 +191,13 @@ cmd="jsrun -n 400 -a 1 -c 1 -r 20"
 tau="tau_exec -T adios2_hdf5,gnu,mpi,pthread,pdt -io -loadlib=${MEMBERWORK}/gen010/hdf5_wrapper/hdf5_wrapper/libhdf5_wrap.so"
 
 # Native HDF5
-$cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp4.xml -v -w -t
+$cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 --hdf5 -v -w -t
 
 # ADIOS2 HDF5 Engine
 $cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 -x ./pipe2_hdf5.xml -v -w -t
 
 # ADIOS2 BP4 Engine
-$cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 --hdf5 -v -w -t
+$cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp4.xml -v -w -t
 ```
 
 ![Comparison between methods.](images/hdf5_study/comparison-exclusive.jpg)
