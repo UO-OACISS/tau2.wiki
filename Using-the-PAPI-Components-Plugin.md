@@ -4,6 +4,10 @@ TAU includes a plugin for performing asynchronous, periodic measurement of hardw
 
 This plugin will use whatever components have been configured with PAPI (see https://icl.cs.utk.edu/papi/docs/d3/d76/group__papi__components.html for details and examples).  On Summit, the interesting components are lmsensors, nvml and net.  Regardless of whether PAPI is even configured with TAU, the plugin will also read from various /proc virtual files, including (but not limited to) `/proc/stat`, `/proc/net/dev`, `/proc/self/io`, `/proc/meminfo`, `/proc/self/statm`.  Support for these might be migrated into PAPI in the near future.
 
+### NOTE:
+
+It would appear that the CUPTI interface and the NVML periodic counter event sets are incompatible.  For that reason, `tau_exec` can be run with either `-cupti` or `-papi_components`, but not both.
+
 ## Installation
 
 ### Installing PAPI 5.7 with component support
