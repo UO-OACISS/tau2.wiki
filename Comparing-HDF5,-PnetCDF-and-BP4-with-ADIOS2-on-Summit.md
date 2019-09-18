@@ -473,7 +473,7 @@ $cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 -x ./pipe2_h
 $cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 --hdf5 -v -w -t
 ```
 
-![Comparison between methods.](images/hdf5_study/comparison.jpg)
+![Comparison between methods.](images/hdf5_study/comparison-exclusive.jpg)
 
 ## HDF5 native performance:
 
