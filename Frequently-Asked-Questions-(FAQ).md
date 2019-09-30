@@ -1,5 +1,7 @@
 # Frequently Asked Questions about TAU
 
+*_NOTE: This FAQ is in the process of being updated, some instructions might be out of date..._*
+
 ## General Questions
 
  * [Who do I contact for help (after reading this page)?](#who-do-i-contact-for-help-after-reading-this-page)
