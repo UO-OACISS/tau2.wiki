@@ -1,6 +1,4 @@
-# Common TAU Usage Scenarios
-
-# TAU FAQ - Frequently Asked Questions about TAU
+# Frequently Asked Questions about TAU
 
 ## General Questions
 
