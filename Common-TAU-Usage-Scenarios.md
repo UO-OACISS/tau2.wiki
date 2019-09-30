@@ -42,7 +42,7 @@
 ## Runtime Questions
 
  * [What are the environment variables for controlling TAU at runtime?](What-are-the-environment-variables-for-controlling-TAU-at-runtime)
- * [How do I collect a profile?](How-do-I-collect-a profile)
+ * [How do I collect a profile?](How-do-I-collect-a-profile)
  * [How do I collect a trace?](How-do-I-collect-a-trace)
 
 ## Other Questions
