@@ -15,39 +15,39 @@
 
 ## Instrumentation Questions
 
- * [What is instrumentation?](What-is-instrumentation)
- * [Why should I instrument my code?](Why-should-I-instrument-my-code)
- * [How should I instrument my code?](How-should-I-instrument-my-code)
- * [How do I configure and use PDT?](How-do-I-configure-and-use-PDT)
- * [Why SHOULDN'T I instrument my code?](Why-SHOULDNT-I-instrument-my-code)
- * [What about binary instrumentation? Does TAU support that?](What-about-binary-instrumentation-Does-TAU-support-that)
+ * [What is instrumentation?](#What-is-instrumentation)
+ * [Why should I instrument my code?](#Why-should-I-instrument-my-code)
+ * [How should I instrument my code?](#How-should-I-instrument-my-code)
+ * [How do I configure and use PDT?](#How-do-I-configure-and-use-PDT)
+ * [Why SHOULDN'T I instrument my code?](#Why-SHOULDNT-I-instrument-my-code)
+ * [What about binary instrumentation? Does TAU support that?](#What-about-binary-instrumentation-Does-TAU-support-that)
 
 ## Sampling Questions
 
- * [What is sampling?](What-is-sampling)
- * [Why should I sample my code?](Why-should-I-sample-my-code)
- * [How should I sample my code?](How-should-I-sample-my-code)
- * [Can I instrument and sample my code? How would I do that?](Can-I-instrument-and-sample-my-code-How-would-I-do-that)
+ * [What is sampling?](#What-is-sampling)
+ * [Why should I sample my code?](#Why-should-I-sample-my-code)
+ * [How should I sample my code?](#How-should-I-sample-my-code)
+ * [Can I instrument and sample my code? How would I do that?](#Can-I-instrument-and-sample-my-code-How-would-I-do-that)
 
 ## Multiprocess Questions
 
- * [Which MPI implementations are supported?](Which-MPI-implementations-are-supported)
- * [How do I build TAU for MPI?](How-do-I-build-TAU-for-MPI)
+ * [Which MPI implementations are supported?](#Which-MPI-implementations-are-supported)
+ * [How do I build TAU for MPI?](#How-do-I-build-TAU-for-MPI)
 
 ## Multithread Questions
 
- * [How do I build TAU for OpenMP?](How-do-I-build-TAU-for-OpenMP)
- * [How do I build TAU for pthreads?](How-do-I-build-TAU-for-pthreads)
+ * [How do I build TAU for OpenMP?](#How-do-I-build-TAU-for-OpenMP)
+ * [How do I build TAU for pthreads?](#How-do-I-build-TAU-for-pthreads)
 
 ## Runtime Questions
 
- * [What are the environment variables for controlling TAU at runtime?](What-are-the-environment-variables-for-controlling-TAU-at-runtime)
- * [How do I collect a profile?](How-do-I-collect-a-profile)
- * [How do I collect a trace?](How-do-I-collect-a-trace)
+ * [What are the environment variables for controlling TAU at runtime?](#What-are-the-environment-variables-for-controlling-TAU-at-runtime)
+ * [How do I collect a profile?](#How-do-I-collect-a-profile)
+ * [How do I collect a trace?](#How-do-I-collect-a-trace)
 
 ## Other Questions
 
- * [I can't use -bfd=download (no network access). How can I configure binutils for TAU?](I-cant-use--bfddownload-no-network-access-How-can-I-configure-binutils-for-TAU)
+ * [I can't use -bfd=download (no network access). How can I configure binutils for TAU?](#I-cant-use--bfddownload-no-network-access-How-can-I-configure-binutils-for-TAU)
 
 ## General Questions
 
