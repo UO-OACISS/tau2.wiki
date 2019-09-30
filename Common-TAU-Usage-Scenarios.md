@@ -419,28 +419,28 @@ Building TAU for pthreads is straightforward:
 There are several. A complete list is here. Common variables include:
 
 
-| Variable | Description |
---------------------------
-| `TAU_PROFILE` | Set to 1 to have TAU profile your code |
-| `TAU_TRACE` | Set to 1 to have TAU trace your code |
-| `TAU_METRICS` | Colon delimited list of TAU/PAPI metrics to profile |
-| `PROFILEDIR` | Selectively measure groups of routines and statements. Use with -profile command line option. See Chapter 2, Profiling |
-| `TAU_CALLPATH` | When set to 1 TAU will generate call-path data. Use with `TAU_CALLPATH_DEPTH`. |
-| `TAU_CALLPATH_DEPTH` | Sets the depth of the callpath profiling. Use with `TAU_CALLPATH` environment variable. |
-| `TAU_TRACK_MESSAGE` | Track MPI message statistics (profiling), messages lines (tracing). |
-| `TAU_COMM_MATRIX` | Generate MPI communication matrix data. |
-| `TAU_THROTTLE` | Enables the runtime throttling of events that are lightweight. See Section 1.3, “Selectively Profiling an Application” |
-| `TAU_THROTTLE_NUMCALLS` | Set the maximum number of calls that will be profiled for any function when `TAU_THROTTLE` is enabled. See Section 1.3, “Selectively Profiling an Application” |
-| `TAU_THROTTLE_PERCALL` | Set the minimum inclusive time (in milliseconds) a function has to have to be instrumented when `TAU_THROTTLE` is enabled. See Section 1.3, “Selectively Profiling an Application” |
-| `TAU_TRACEFILE` | Specifies the name of trace file. |
-| `TRACEDIR` | Specifies the directory where trace file are to be stored. See Section 3.1, “Generating Event Traces” |
-| `TAU_VERBOSE` | When set TAU will print out information about the its configuration when running a instrumented application. |
-| `TAU_PROFILE_FORMAT` | When set to snapshot TAU will generate condensed snapshot profiles (they merge together different metrics so there is only one file per node.) Instead of the default kind. When set to merged, TAU will pre-compute mean and std. dev. at the end of execution. |
-| `TAU_SYNCHRONIZE_CLOCKS` | When set TAU will correct for any time discrepancies between nodes because of their CPU clock lag. This should produce more reliable trace data. |
-| `TAU_SAMPLING` | Default value is 0 (off). When `TAU_SAMPLING` is set, we collect additional profile or trace information (depending on whether `TAU_PROFILE` or `TAU_TRACE` is set respectively) via periodic sampling at runtime. Metrics collected and sampling period is controlled by `TAU_EBS_SOURCE` and `TAU_EBS_PERIOD` variables respectively. The `TAU_EBS_UNWIND` variable determines if callstack unwinding is enabled at each sample. |
-| `TAU_EBS_PERIOD` | Default value is 1,000. This variable sets the period between samples. The semantics of this value is discussed in the section above on `TAU_EBS_SOURCE`. |
-| `TAU_SUMMARY` | Set this variables to 1 to generate just min/max/stddev/mean statistics instead of per-node data. Use paraprof -dumpsummary and then pprof -f profile.Max/Min to see the data. |
-| `TAU_CUPTI_API` | Default: runtime, options: runtime,driver,both. Controls which layer of CUDA is tracked within the CUPTI measurement system. See for example: `tau_exec -T serial,cupti -cupti ./matmult`. Option should be set basied on which layer the CUDA program uses—runtime when the program uses the CUDA runtime API, driver when the program uses the driver API. NOTE: Both the PGI accelerator and the HMPP compilers use the driver API. |
+| Variable | Description | Default Value |
+| --- | --- | --- |
+| `TAU_PROFILE` | Set to 1 to have TAU profile your code | 1 |
+| `TAU_TRACE` | Set to 1 to have TAU trace your code | 0 |
+| `TAU_METRICS` | Colon delimited list of TAU/PAPI metrics to profile | TIME |
+| `PROFILEDIR` | Selectively measure groups of routines and statements. Use with -profile command line option. See Chapter 2, Profiling | current working directory |
+| `TAU_CALLPATH` | When set to 1 TAU will generate call-path data. Use with `TAU_CALLPATH_DEPTH`. | 0 |
+| `TAU_CALLPATH_DEPTH` | Sets the depth of the callpath profiling. Use with `TAU_CALLPATH` environment variable. | 1 |
+| `TAU_TRACK_MESSAGE` | Track MPI message statistics (profiling), messages lines (tracing). | 0 |
+| `TAU_COMM_MATRIX` | Generate MPI communication matrix data. | 0 |
+| `TAU_THROTTLE` | Enables the runtime throttling of events that are lightweight. See Section 1.3, “Selectively Profiling an Application” | 1 |
+| `TAU_THROTTLE_NUMCALLS` | Set the maximum number of calls that will be profiled for any function when `TAU_THROTTLE` is enabled. See Section 1.3, “Selectively Profiling an Application” | 100000 |
+| `TAU_THROTTLE_PERCALL` | Set the minimum inclusive time (in milliseconds) a function has to have to be instrumented when `TAU_THROTTLE` is enabled. See Section 1.3, “Selectively Profiling an Application” | 1 |
+| `TAU_TRACEFILE` | Specifies the name of trace file. | 'traces.\*' |
+| `TRACEDIR` | Specifies the directory where trace file are to be stored. See Section 3.1, “Generating Event Traces” | current working directory |
+| `TAU_VERBOSE` | When set TAU will print out information about the its configuration when running a instrumented application. | 0 |
+| `TAU_PROFILE_FORMAT` | When set to snapshot TAU will generate condensed snapshot profiles (they merge together different metrics so there is only one file per node.) Instead of the default kind. When set to merged, TAU will pre-compute mean and std. dev. at the end of execution. | profiles |
+| `TAU_SYNCHRONIZE_CLOCKS` | When set TAU will correct for any time discrepancies between nodes because of their CPU clock lag. This should produce more reliable trace data. | 0 |
+| `TAU_SAMPLING` | Default value is 0 (off). When `TAU_SAMPLING` is set, we collect additional profile or trace information (depending on whether `TAU_PROFILE` or `TAU_TRACE` is set respectively) via periodic sampling at runtime. Metrics collected and sampling period is controlled by `TAU_EBS_SOURCE` and `TAU_EBS_PERIOD` variables respectively. The `TAU_EBS_UNWIND` variable determines if callstack unwinding is enabled at each sample. | 0 |
+| `TAU_EBS_PERIOD` | Default value is 1,000. This variable sets the period between samples. The semantics of this value is discussed in the section above on `TAU_EBS_SOURCE`. | varies by platform, usually 30000 microseconds |
+| `TAU_SUMMARY` | Set this variables to 1 to generate just min/max/stddev/mean statistics instead of per-node data. Use paraprof -dumpsummary and then pprof -f profile.Max/Min to see the data. | 0 |
+| `TAU_CUPTI_API` | Default: runtime, options: runtime,driver,both. Controls which layer of CUDA is tracked within the CUPTI measurement system. See for example: `tau_exec -T serial,cupti -cupti ./matmult`. Option should be set basied on which layer the CUDA program uses—runtime when the program uses the CUDA runtime API, driver when the program uses the driver API. NOTE: Both the PGI accelerator and the HMPP compilers use the driver API. | 0 |
 
 
 
