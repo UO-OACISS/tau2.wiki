@@ -4,22 +4,14 @@
 
 ## General Questions
 
- * [Who do I contact for help (after reading this page)?]
-(#who-do-i-contact-for-help-after-reading-this-page)
- * [What is TAU?]
-(#What is TAU)
- * [What are the pre-requisites / dependencies for TAU?]
-(#What-are-the-pre-requisites-/-dependencies-for-TAU)
- * [How do I get TAU?]
-(#How-do-I-get-TAU)
- * [How do I build TAU?]
-(#How-do-I-build-TAU)
- * [What systems are supported?]
-(#What-systems-are-supported)
- * [What languages / compilers are supported?]
-(#What-languages-/-compilers-are-supported)
- * [Can you give me a simple example with GCC and OpenMP?]
-(#Can-you-give-me-a-simple-example-with-GCC-and-OpenMP)
+ * [Who do I contact for help (after reading this page)?](#who-do-i-contact-for-help-after-reading-this-page)
+ * [What is TAU?](#What-is-TAU)
+ * [What are the pre-requisites / dependencies for TAU?](#What-are-the-pre-requisites-dependencies-for-TAU)
+ * [How do I get TAU?](#How-do-I-get-TAU)
+ * [How do I build TAU?](#How-do-I-build-TAU)
+ * [What systems are supported?](#What-systems-are-supported)
+ * [What languages / compilers are supported?](#What-languages-compilers-are-supported)
+ * [Can you give me a simple example with GCC and OpenMP?](#Can-you-give-me-a-simple-example-with-GCC-and-OpenMP)
 
 ## Instrumentation Questions
 
