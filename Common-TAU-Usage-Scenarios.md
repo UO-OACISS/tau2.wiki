@@ -5,7 +5,7 @@
 ## General Questions
 
  * [Who do I contact for help (after reading this page)?]
-(#Who-do-I-contact-for-help-after-reading-this-page)
+(#who-do-i-contact-for-help-after-reading-this-page)
  * [What is TAU?]
 (#What is TAU)
  * [What are the pre-requisites / dependencies for TAU?]
