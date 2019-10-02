@@ -214,12 +214,22 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 -x ${MEMBERWORK}/gen010/hdf5_test/pipe2_bp4.xml -v -w -t
 
+# BP3
+
 export TAU_PROFILE_PREFIX=bp3
 rm -rf stream_T1.h5
 $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 -x ${MEMBERWORK}/gen010/hdf5_test/pipe2_bp3.xml -v -w -t
 
+# PnetCDF
+
+export TAU_PROFILE_PREFIX=pnetcdf
+rm -rf testfile.nc
+tau="tau_exec -T adios2_hdf5,gnu,mpi,pdt,pthread -io \
+-loadlib=${MEMBERWORK}/gen010/pnetcdf_wrapper_1.12.0/pnetcdf_wrapper/libpnetcdf_wrap.so"
+
+$cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
 
 # Scaling Results
@@ -256,6 +266,7 @@ $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp
 # ADIOS2 BP3 Engine
 $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp3.xml -v -w -t
 
+# Native PnetCDF
 $cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
 
