@@ -145,6 +145,12 @@ Now we can compile our wrapper.
 make
 ```
 
+Because the PnetCDF library is a static library, the wrapping will be done at link time instead of runtime.  To link with the wrapper, change the program link in your makefile to use:
+
+```bash
+LIBS=@$(PNETCDF_WRAPPER_DIR)/link_options.tau $(shell tau_cc.sh -tau:showsharedlibs)
+```
+
 # Running the tests
 
 The input deck was changed from 100 iterations to 20, as HDF5 1.10.5 was crashing after 22 iterations (also happened on other platforms).
@@ -226,8 +232,7 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 
 export TAU_PROFILE_PREFIX=pnetcdf
 rm -rf testfile.nc
-tau="tau_exec -T adios2_hdf5,gnu,mpi,pdt,pthread -io \
--loadlib=${MEMBERWORK}/gen010/pnetcdf_wrapper_1.12.0/pnetcdf_wrapper/libpnetcdf_wrap.so"
+tau="tau_exec -T adios2_hdf5,gnu,mpi,pdt,pthread -io"
 
 $cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
@@ -267,6 +272,7 @@ $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp
 $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp3.xml -v -w -t
 
 # Native PnetCDF
+tau="tau_exec -T adios2_hdf5,gnu,mpi,pdt,pthread -io"
 $cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
 
