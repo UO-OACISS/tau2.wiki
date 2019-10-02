@@ -234,7 +234,7 @@ export TAU_PROFILE_PREFIX=pnetcdf
 rm -rf testfile.nc
 tau="tau_exec -T adios2_hdf5,gnu,mpi,pdt,pthread -io"
 
-$cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
+$cmd $tau ./pnetcdf_test_block -l 10 -w -x $X -y $Y -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
 
 # Scaling Results
