@@ -97,6 +97,54 @@ Now we can compile our wrapper. Unfortunately, there is a bug in the tau_wrap co
 make
 ```
 
+## Build the PnetCDF library wrapper
+
+This is a less manual process, as the headers are C.
+
+```bash
+module load parallel-netcdf/1.8.1
+# Has to be accessible on compute nodes
+cd $MEMBERWORK/gen010
+mkdir pnetcdf_wrapper
+cd pnetcdf_wrapper
+# Make a soft link to the library headers and libraries
+ln -s ${OLCF_PARALLEL_NETCDF_ROOT}/include/*.h .
+ln -s ${OLCF_PARALLEL_NETCDF_ROOT}/lib/*.a .
+# Set your path to use the PDT and TAU tools
+export PATH=$HOME/src/pdtoolkit-3.25.1/ibm64linux/bin:$PATH
+export PATH=$MEMBERWORK/gen010/tau2_adios2/ibm64linux/bin:$PATH
+# Generate the PDB file from the header
+cparse pnetcdf.h `tau_cc.sh -tau:showincludes`
+```
+
+The PDB file will contain many symbols we don't need nor want.  We can selectively generate the wrapper using a selective instrumentation file.  There are also two functions declared in the header that aren't in the library.  Create a file called `select.tau` with the contents:
+
+```
+BEGIN_INCLUDE_LIST
+"#ncmpi#"
+END_INCLUDE_LIST
+
+BEGIN_EXCLUDE_LIST
+"#ncmpi_put_att_ubyte#"
+"#ncmpi_get_att_ubyte#"
+END_EXCLUDE_LIST
+```
+
+Then generate the wrapper:
+
+```bash
+# Generate the wrapper code
+export TAU_MAKEFILE=$MEMBERWORK/gen010/tau2_adios2/ibm64linux/lib/Makefile.tau-adios2_hdf5-gnu-mpi-pthread-pdt
+tau_wrap pnetcdf.h.pdb pnetcdf.h -o wr.c -w libpnetcdf.a libpnetcdf.a -c -f ./select.tau
+cd pnetcdf_wrapper
+```
+
+Now we can compile our wrapper.
+
+```bash
+make
+```
+
 # Running the tests
 
 The input deck was changed from 100 iterations to 20, as HDF5 1.10.5 was crashing after 22 iterations (also happened on other platforms).
@@ -166,6 +214,12 @@ $cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
 -c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
 -x ${MEMBERWORK}/gen010/hdf5_test/pipe2_bp4.xml -v -w -t
 
+export TAU_PROFILE_PREFIX=bp3
+rm -rf stream_T1.h5
+$cmd $tau ${MEMBERWORK}/gen010/adios2_build_hdf5/bin/adios_iotest -a 1 \
+-c ${MEMBERWORK}/gen010/hdf5_test/hdf5_500var_20steps.txt -d $X $Y \
+-x ${MEMBERWORK}/gen010/hdf5_test/pipe2_bp3.xml -v -w -t
+
 ```
 
 # Scaling Results
@@ -198,6 +252,11 @@ $cmd $tau ./adios_iotest -a 1 -c ./hdf5_500var_20steps.txt -d 20 20 -x ./pipe2_h
 
 # ADIOS2 BP4 Engine
 $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp4.xml -v -w -t
+
+# ADIOS2 BP3 Engine
+$cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp3.xml -v -w -t
+
+$cmd $tau ./pnetcdf_test_block -l 10 -w -x 20 -y 20 -v $VARS -s $STEPS testfile.nc > wr_${WR_PROC}proc_${VARS}vars_${STEPS}steps
 ```
 
 ![Comparison between methods.](images/hdf5_study/comparison-exclusive.jpg)
@@ -208,8 +267,16 @@ $cmd $tau ./adios_iotest -a 1 -c ./bp4_500var_20steps.txt -d 20 20 -x ./pipe2_bp
 
 ## ADIOS2 HDF5 Engine:
 
-![ParaProf view of HDF5 callpath profile.](images/hdf5_study/engine-treetable.jpg)
+![ParaProf view of HDF5 engine callpath profile.](images/hdf5_study/engine-treetable.jpg)
 
 ## ADIOS2 BP4 Engine:
 
-![ParaProf view of HDF5 callpath profile.](images/hdf5_study/bp4-treetable.jpg)
+![ParaProf view of BP4 engine callpath profile.](images/hdf5_study/bp4-treetable.jpg)
+
+## ADIOS2 BP3 Engine:
+
+![ParaProf view of BP3 engine callpath profile.](images/hdf5_study/bp3-treetable.jpg)
+
+## PnetCDF native:
+
+![ParaProf view of PnetCDF callpath profile.](images/hdf5_study/pnetcdf-treetable.jpg)
