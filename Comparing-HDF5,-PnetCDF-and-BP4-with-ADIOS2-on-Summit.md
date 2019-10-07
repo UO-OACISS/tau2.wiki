@@ -1,5 +1,13 @@
 This is an overview of how to compare different I/O engines in ADIOS2 on Summit, and the results.
 
+## The benchmark
+
+The benchmark basically is a weak-scaling test which mimics the I/O pattern of a simulation runs like this:
+
+The simulation code runs thousands of steps. At the end of each step, the simulation code can write out hundreds (or even thousands) of variables. These variables can be 2D or 3D global arrays. In our measurement, each variable is very small (each process writes a 10x10 block of a 2D array), but they can be large too. The output data of each step is appended to the same dataset. 
+
+For PnetCDF, the code defines an extra “NC_UNLIMITED” dimension as the “step” dimension. For HDF5, two different implementations were tried. One is similar to PnetCDF, which is creating an “extendible dataset” whose dimension can grow dynamically (native HDF5). The other is creating a new group for each simulation step and create new datasets for all variables under that group (HDF5 engine).
+
 # Building the software
 
 ## Building ADIOS2
