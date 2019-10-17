@@ -21,8 +21,16 @@ tar -xzf papi-5.7.0.tar.gz
 cd papi-5.7.0/src
 module load cuda/9.2.148 gcc/8.1.1
 ./configure --prefix=/path/to/papi/installation --with-components="nvml lmsensors net"
+cd components/lmsensors
+./configure --with-sensors-incdir=/usr/include/sensors
+cd ../nvml
+./configure --with-nvml-libdir=${OLCF_CUDA_ROOT}/lib64 --with-nvml-incdir=${OLCF_CUDA_ROOT}/include --with-cuda-dir=${OLCF_CUDA_ROOT}
+cd ../..
 make
 make install
+# Remove static libraries - TAU won't work otherwise.
+rm -f /path/to/papi/installation/lib/*.a
+
 ```
 
 ### Installing TAU
