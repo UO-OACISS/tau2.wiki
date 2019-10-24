@@ -18,10 +18,10 @@ make -j install
 ```
 
 One particular problem with OpenMM is it's use of transient threads.  The source code will detect the number of cores on the node, and launch that many pthreads (despite what the documentation says about the `OPENMM_CPU_THREADS` variable).
-We will configure TAU with thread recycling (an experimental feature), because for some applciations OpenMM will launch N threads, destroy them, and re-launch them (possibly many times).  Currently, TAU has a hard-coded thread count limit of 128-512 (depending on the platform).  In this particular example, we will configure TAU with (your path to PDT and CUDA may vary):
+We will configure TAU with thread recycling (an experimental feature), because for some applciations OpenMM will launch N threads, destroy them, and re-launch them (possibly many times).  Currently, TAU has a hard-coded thread count limit of 128-512 (depending on the platform).  In this particular example, we will configure TAU with (your path to PDT may vary):
 
 ```bash
-./configure -useropt=-DTAU_RECYCLE_THREADS#-O2#-g -pdt=/home/users/khuck/src/pdtoolkit-3.25.1 -pthread -bfd=download -dwarf=download -elf=download -unwind=download -otf=download  -cuda=/usr/local/cuda-9.2
+./configure -useropt=-DTAU_RECYCLE_THREADS#-O2#-g -pdt=/home/users/khuck/src/pdtoolkit-3.25.1 -pthread -bfd=download -dwarf=download -elf=download -unwind=download -otf=download
 ```
 
 The `-useropt=-DTAU_RECYCLE_THREADS#-O2#-g` argument will replace the default `-O2 -g` compiler arguments to build TAU (the `#` character is used to represent white space, and will be converted by the configuration process).
@@ -52,7 +52,7 @@ module list
 PATH=/usr/local/packages/swig/4.0.1/bin:$PATH
 
 # Set the TAU settings
-export TAU_MAKEFILE=/home/users/khuck/src/tau2/ibm64linux/lib/Makefile.tau-gnu-pthread-cupti-pdt
+export TAU_MAKEFILE=/home/users/khuck/src/tau2/ibm64linux/lib/Makefile.tau-gnu-pthread-pdt
 export TAU_OPTIONS="-optQuiet -optRevert -optNoCompInst -optShared -optSelectFile=/home/users/khuck/src/openmm/select.tau"
 ```
 
