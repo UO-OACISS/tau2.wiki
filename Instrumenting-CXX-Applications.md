@@ -94,7 +94,7 @@ TAU_OPTIONS=${OLD_TAU_OPTIONS}
 make -j40
 ```
 
-The current (as of October 24, 2019) EDG parser used by PDT for parsing C++ cannot support many modern language features, so several compiler errors will be seen when building, but the `-optRevert` option will tell `tau_cxx.sh` to fall back to different settings until either one source parser succeeds or the file is left uninstrumented.
+The current (as of October 24, 2019) C++ parser used by PDT cannot support some language features, so several compiler errors will be seen when building, but the `-optRevert` option will tell `tau_cxx.sh` to fall back to different settings until either one source parser succeeds or the file is left uninstrumented.
 
 After building, you can validate the build with `make test` in the `build-tau` directory (although some tests take a long time to run).
 
