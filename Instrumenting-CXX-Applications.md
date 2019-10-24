@@ -64,7 +64,7 @@ The meanings of the TAU options are:
  * -optShared - link with the libTAUsh.so shared library, not libTAU.a
  * -optSelectFile - use this select file to specify which files/functions to instrument
 
-The contents of select.tau are:
+The contents of select.tau are (to instrument only the main function and any functions in the OpenMM namespace):
 
 ```bash
 BEGIN_INCLUDE_LIST
