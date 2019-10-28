@@ -21,7 +21,7 @@ One particular problem with OpenMM is it's use of transient threads.  The source
 We will configure TAU with thread recycling (an experimental feature), because for some applciations OpenMM will launch N threads, destroy them, and re-launch them (possibly many times).  Currently, TAU has a hard-coded thread count limit of 128-512 (depending on the platform).  In this particular example, we will configure TAU with (your path to PDT may vary):
 
 ```bash
-./configure -useropt=-DTAU_RECYCLE_THREADS#-O2#-g -pdt=/home/users/khuck/src/pdtoolkit-3.25.1 -pthread -bfd=download -dwarf=download -elf=download -unwind=download -otf=download
+./configure -useropt=-DTAU_RECYCLE_THREADS#-O2#-g -pdt=/home/users/khuck/src/pdtoolkit-3.25.1 -pthread -bfd=download -unwind=download -otf=download
 ```
 
 The `-useropt=-DTAU_RECYCLE_THREADS#-O2#-g` argument will replace the default `-O2 -g` compiler arguments to build TAU (the `#` character is used to represent white space, and will be converted by the configuration process).
