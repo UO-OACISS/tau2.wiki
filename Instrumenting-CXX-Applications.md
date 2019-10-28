@@ -86,7 +86,6 @@ TAU_OPTIONS="-optQuiet -optLinkOnly -optRevert -optNoCompInst"
 cmake -G "Unix Makefiles" .. \
     -DCMAKE_C_COMPILER=`which tau_cc.sh` \
     -DCMAKE_CXX_COMPILER=`which tau_cxx.sh` \
-    -DTARGET_ARCH=ppc64 \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo
 
 # Restore the TAU options for building
