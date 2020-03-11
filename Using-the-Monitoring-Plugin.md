@@ -6,7 +6,7 @@ This plugin will use whatever components have been configured with PAPI (see htt
 
 ### NOTE:
 
-It would appear that the CUPTI interface and the NVML periodic counter event sets are incompatible.  For that reason, `tau_exec` can be run with either `-cupti` or `-papi_components`, but not both.
+It would appear that the CUPTI interface and the NVML periodic counter event sets are incompatible.  For that reason, `tau_exec` can be run with either `-cupti` or `-monitoring`, but not both.
 
 ## Installation
 
@@ -47,14 +47,16 @@ make -j install
 
 ## Usage
 
-Full instructions for running `tau_exec` are at [https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau](https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau).  In order to use the PAPI component plugin, add the `-papi_components` plugin flag.
+Full instructions for running `tau_exec` are at [https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau](https://github.com/UO-OACISS/tau2/wiki/Using-TAU-to-Profile-and-or-Trace-ADIOS#running-with-tau).  In order to use the monitoring plugin, add the `-monitoring` plugin flag.
 
 ## Filtering
 
-By default, hundreds or thousands of counters are collected, depending on availability.  To filter this set of events, a JSON configuration file can be used.  TAU will look for `tau_components.json` in the working directory.  An example configuration file would look like:
+By default, hundreds or thousands of counters are collected, depending on availability.  To filter this set of events, a JSON configuration file can be used.  TAU will look for `tau_monitoring.json` in the working directory.  An example configuration file would look like:
 
 ```json
 {
+  "periodic": false,
+  "periodicity seconds": 10,
   "/proc/stat": {
     "comment": "This will exclude all core-specific readings.",
     "exclude": ["^cpu[0-9]+.*"]
