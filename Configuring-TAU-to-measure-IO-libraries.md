@@ -97,6 +97,49 @@ Now we can compile our wrapper. Unfortunately, there is a bug in the tau_wrap co
 make
 ```
 
+To use the library wrapper, run the application with the `tau_exec` wrapper script and include the `-loadlib` argument.  Here's a sample run script for Summit:
+
+```bash
+#!/bin/bash
+# Begin LSF Directives
+#BSUB -P GEN010TOOLS
+#BSUB -W 10
+#BSUB -nnodes 1
+#BSUB -alloc_flags "smt4"
+#BSUB -J tau-test
+#BSUB -o tau-test.%J
+#BSUB -e tau-test.%J
+
+# TAU is incompatible with darshan
+module unload darshan-runtime
+
+NSETS=6
+NMPIS=6
+NCORES=7
+NSETSNODE=6
+NGPUS=0
+ 
+export TAU_PROFILE_FORMAT=merged
+export TAU_CALLPATH=1
+export TAU_CALLPATH_DEPTH=100
+
+cmd="jsrun \
+--nrs ${NSETS} \
+--gpu_per_rs ${NGPUS} \
+--cpu_per_rs ${NCORES} \
+--rs_per_host ${NSETSNODE} \
+--np ${NMPIS} \
+--latency_priority CPU-CPU \
+--launch_distribution cyclic \
+--bind packed:1"
+
+tau="tau_exec -T adios2_hdf5,gnu,mpi,pthread,pdt -io \
+-loadlib=${MEMBERWORK}/gen010/hdf5_wrapper/hdf5_wrapper/libhdf5_wrap.so"
+
+# Run!
+${cmd} ${tau} ./my_program ...
+```
+
 ## Build the PnetCDF library wrapper
 
 This is a less manual process, as the headers are C.
