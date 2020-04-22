@@ -1,4 +1,4 @@
-This is an overview of how to measure different I/O libraries with TAU.
+This is an overview of how to measure different I/O libraries with TAU.  These instructions are specific to the Summit computer at ONRL, some modifications might be necessary for your system.
 
 # Building the software
 
