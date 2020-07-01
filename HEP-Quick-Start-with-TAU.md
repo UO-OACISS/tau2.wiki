@@ -1,0 +1,61 @@
+# Running HEP with TAU Profiling
+This is a quick-start guide for running [LULESH](https://computing.llnl.gov/projects/co-design/lulesh) with TAU.
+
+## Installing and Building HEP
+
+```bash
+# Get the code:
+git clone https://github.com/cerati/p2z-tests.git
+cd p2z-tests
+# To build, load the gcc module: 
+module load gcc/7.3
+# To build:
+make COMPILER=gcc MODE=omp
+```
+
+
+## Building TAU
+
+If you haven't cloned the TAU repository yet do that: 
+```bash
+# Get the code
+git clone https://github.com/UO-OACISS/tau2.git
+```
+
+Then complete the following steps to build:
+
+```bash
+cd tau2
+# To build TAU, load the CMake module: 
+module load cmake
+# Configure TAU with: 
+./configure -ompt -openmp -bfd=download
+# Make note of the output - it will tell you to add to your path, can do this now or after making.
+# To build: 
+make -j install
+# Add /path/to/tau/arch/bin to your path (see output from configure step)
+```
+
+## Running TAU with HEP
+
+NEED TO UPDATE THIS FOR HEP INSTEAD OF LULESH
+
+```bash
+# Re-run TAU with the following command
+tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+# Examine results with pprof: 
+pprof -a | less -S
+
+# Set environment variables and re-run:
+export TAU_OMPT_SUPPORT_LEVEL=full
+export OMP_NUM_THREADS=16
+tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+# Examine results with pprof: 
+pprof -a | less -S
+
+# Re-run with sampling enabled: 
+tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+# Examine results with pprof: 
+pprof -a | less -S
+```
+
