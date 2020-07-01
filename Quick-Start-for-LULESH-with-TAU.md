@@ -9,6 +9,7 @@ This is a quick-start guide for running [LULESH](https://computing.llnl.gov/proj
 * Edit makefile to use SER if necessary?
 
 ```bash
+cd LULESH
 module load gcc/7.3
 # To build: 
 make
