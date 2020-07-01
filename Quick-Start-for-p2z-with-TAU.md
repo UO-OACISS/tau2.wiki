@@ -1,7 +1,7 @@
-# Running HEP with TAU Profiling
-This is a quick-start guide for running [HEP](https://github.com/cerati/p2z-tests) with TAU.
+# Running p2z with TAU Profiling
+This is a quick-start guide for running [p2z](https://github.com/cerati/p2z-tests) with TAU.
 
-## Installing and Building HEP
+## Installing and Building p2z
 
 ```bash
 # Get the code:
@@ -36,9 +36,9 @@ make -j install
 # Add /path/to/tau/arch/bin to your path (see output from configure step)
 ```
 
-## Running TAU with HEP
+## Running TAU with p2z
 
-NEED TO UPDATE THIS FOR HEP INSTEAD OF LULESH
+NEED TO UPDATE THIS FOR p2z INSTEAD OF LULESH
 
 ```bash
 # Re-run TAU with the following command
