@@ -1,5 +1,5 @@
 # Running HEP with TAU Profiling
-This is a quick-start guide for running [LULESH](https://computing.llnl.gov/projects/co-design/lulesh) with TAU.
+This is a quick-start guide for running [HELP](https://github.com/cerati/p2z-tests) with TAU.
 
 ## Installing and Building HEP
 
