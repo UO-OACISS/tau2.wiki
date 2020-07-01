@@ -6,7 +6,7 @@ This is a quick-start guide for running [LULESH](https://computing.llnl.gov/proj
 * Download the app (or git clone)
 * Expand tarfile
 
-* Edit makefile to use SER if necessary:
+* Edit Makefile to use SER if necessary:
 CXX = $(SERCXX)
 
 ```bash
