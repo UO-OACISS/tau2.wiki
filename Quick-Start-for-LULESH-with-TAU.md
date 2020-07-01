@@ -6,7 +6,8 @@ This is a quick-start guide for running [LULESH](https://computing.llnl.gov/proj
 * Download the app (or git clone)
 * Expand tarfile
 
-* Edit makefile to use SER if necessary?
+* Edit makefile to use SER if necessary:
+CXX = $(SERCXX)
 
 ```bash
 cd LULESH
@@ -14,7 +15,7 @@ module load gcc/7.3
 # To build: 
 make
 # To run: 
-./lulesh-2.0 -p -i 100
+./lulesh2.0 -p -i 100
 ```
 The -i 100 option limits it to 100 iterations, this is so we don't have to wait to find out that it works.
 
