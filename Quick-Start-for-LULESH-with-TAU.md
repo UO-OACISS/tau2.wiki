@@ -37,6 +37,7 @@ module load cmake
 # To build: 
 make -j install
 # Add /path/to/tau/arch/bin to your path (see output from configure step)
+export PATH=/path/to/tau/arch/bin:$PATH
 ```
 
 ## Running TAU with LULESH
