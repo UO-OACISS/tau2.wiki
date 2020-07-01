@@ -38,23 +38,12 @@ make -j install
 
 ## Running TAU with p2z
 
-NEED TO UPDATE THIS FOR p2z INSTEAD OF LULESH
 
 ```bash
-# Re-run TAU with the following command
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
-# Examine results with pprof: 
-pprof -a | less -S
-
-# Set environment variables and re-run:
-export TAU_OMPT_SUPPORT_LEVEL=full
-export OMP_NUM_THREADS=16
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
-# Examine results with pprof: 
-pprof -a | less -S
-
-# Re-run with sampling enabled: 
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+# Set environment variable (no argument):
+export OMP_NUM_THREADS
+# Run TAU with the following command
+tau_exec -T openmp,ompt-v5 -ompt ./p2z-tests/bin/propagate_gcc_omp 
 # Examine results with pprof: 
 pprof -a | less -S
 ```
