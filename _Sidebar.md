@@ -6,6 +6,6 @@
      - [[Measuring the Papyrus Key Value Store]]
      - [[Using TAU to Profile and or Trace ADIOS]]
      - [[Using the Monitoring Plugin]]
-     - [[Quick Start for HEP with TAU]]
+     - [[Quick Start for p2z with TAU]]
      - [[Quick Start for LULESH with TAU]]
 - [[Frequently Asked Questions (FAQ)]]
