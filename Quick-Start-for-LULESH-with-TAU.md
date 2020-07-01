@@ -46,19 +46,19 @@ export PATH=/path/to/tau/arch/bin:$PATH
 
 ```bash
 # Re-run TAU with the following command
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+tau_exec -T serial,openmp,ompt-v5 -ompt ./LULESH/lulesh2.0 -p -i 100
 # Examine results with pprof: 
 pprof -a | less -S
 
 # Set environment variables and re-run:
 export TAU_OMPT_SUPPORT_LEVEL=full
 export OMP_NUM_THREADS=16
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+tau_exec -T serial,openmp,ompt-v5 -ompt ./LULESH/lulesh2.0 -p -i 100
 # Examine results with pprof: 
 pprof -a | less -S
 
 # Re-run with sampling enabled: 
-tau_exec -T serial,openmp,ompt-v5 -ompt ./lulesh2.0 -p -i 100
+tau_exec -T serial,openmp,ompt-v5 -ompt ./LULESH/lulesh2.0 -p -i 100
 # Examine results with pprof: 
 pprof -a | less -S
 ```
