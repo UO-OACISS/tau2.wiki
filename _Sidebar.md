@@ -8,4 +8,5 @@
      - [[Using the Monitoring Plugin]]
      - [[Quick Start for p2z with TAU]]
      - [[Quick Start for LULESH with TAU]]
+     - [[Paraprof with X11 Forwarding]]
 - [[Frequently Asked Questions (FAQ)]]
