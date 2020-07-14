@@ -56,7 +56,12 @@ By default, hundreds or thousands of counters are collected, depending on availa
 ```json
 {
   "periodic": false,
-  "periodicity seconds": 10,
+  "periodicity seconds": 10.0,
+  "PAPI metrics": [ 
+    "PAPI_L1_DCM",
+    "PAPI_L2_DCM",
+    "PAPI_L3_DCM"
+  ],
   "/proc/stat": {
     "comment": "This will exclude all core-specific readings.",
     "exclude": ["^cpu[0-9]+.*"]
