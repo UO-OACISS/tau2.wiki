@@ -145,6 +145,104 @@ NumSamples   MaxValue   MinValue  MeanValue  Std. Dev.  Event Name
 ---------------------------------------------------------------------------------------
 ```
 
+## Example output collecting all available PAPI metrics from a POWER9 server (using multiplexing, so measurements are approximate)
+
+```bash
+[khuck@eagle mm]$ pprof
+Reading Profile files in profile.*
+
+NODE 0;CONTEXT 0;THREAD 0:
+---------------------------------------------------------------------------------------
+%Time    Exclusive    Inclusive       #Call      #Subrs  Inclusive Name
+              msec   total msec                          usec/call 
+---------------------------------------------------------------------------------------
+100.0        2,057        4,140           1           1    4140989 .TAU application
+ 50.3        0.028        2,083           1           1    2083169 main 
+ 50.3        0.049        2,083           1          11    2083141 do_work 
+ 27.6        1,143        1,143           1           0    1143577 compute 
+ 22.5          933          933           1           0     933707 compute_interchange 
+  0.1            5            5           3           0       1716 initialize 
+  0.0        0.573        0.573           3           0        191 allocateMatrix 
+  0.0        0.088        0.088           3           0         29 freeMatrix 
+---------------------------------------------------------------------------------------
+
+USER EVENTS Profile :NODE 0, CONTEXT 0, THREAD 0
+---------------------------------------------------------------------------------------
+NumSamples   MaxValue   MinValue  MeanValue  Std. Dev.  Event Name
+---------------------------------------------------------------------------------------
+         6       7814       1474       5716       2938  Heap Memory Used (KB)
+         6  3.085E+04  2.336E+04  2.845E+04       2674  Memory Footprint (VmRSS) (KB)
+         6  1.001E+08          0  4.482E+07  3.546E+07  PAPI_BR_CN
+         6  8.273E+07          0   4.36E+07  3.195E+07  PAPI_BR_INS
+         6         77          0      24.17       28.1  PAPI_BR_MSP
+         6   3.05E+05          0  7.351E+04  1.148E+05  PAPI_BR_NTK
+         6   8.24E+07          0    5.2E+07  2.525E+07  PAPI_BR_PRC
+         6  1.001E+08          0  4.605E+07  3.575E+07  PAPI_BR_TKN
+         6  1.962E+05          0  8.465E+04  6.928E+04  PAPI_BR_UCN
+         6  1.986E+08          0  9.377E+07  7.174E+07  PAPI_DP_OPS
+         6        122          0      20.33      45.47  PAPI_FMA_INS
+         6  1.633E+08          0   8.39E+07  6.212E+07  PAPI_FP_INS
+         6  1.633E+08          0   8.39E+07  6.212E+07  PAPI_FP_OPS
+         6  2.292E+08          0  9.179E+07  8.152E+07  PAPI_FXU_IDL
+         6          0          0          0          0  PAPI_HW_INT
+         6  2.136E+09          0   1.13E+09  8.272E+08  PAPI_INT_INS
+         6  1.552E+09          0   8.22E+08  6.009E+08  PAPI_L1_DCA
+         6  5.197E+07          0  2.506E+07  2.394E+07  PAPI_L1_DCM
+         6  1.348E+09          0   7.07E+08  5.187E+08  PAPI_L1_DCR
+         6  1.639E+08          0  8.509E+07  6.258E+07  PAPI_L1_DCW
+         6  7.354E+08          0  3.459E+08  2.653E+08  PAPI_L1_ICH
+         6  1.238E+05          0  3.129E+04  4.653E+04  PAPI_L1_ICM
+         6  5.193E+07          0  2.428E+07  2.338E+07  PAPI_L1_LDM
+         6  4.246E+06          0  7.857E+05  1.554E+06  PAPI_L1_STM
+         6  3.909E+06          0   1.09E+06  1.574E+06  PAPI_L2_DCM
+         6  7.295E+07          0  2.898E+07  3.129E+07  PAPI_L2_DCR
+         6  1.029E+08          0  5.828E+07  4.435E+07  PAPI_L2_DCW
+         6        155          0         79      58.48  PAPI_L2_ICH
+         6       1188          0      438.3      422.9  PAPI_L2_ICM
+         6  1.262E+07          0  5.459E+06  4.461E+06  PAPI_L2_LDM
+         6          0          0          0          0  PAPI_L2_STM
+         6          0          0          0          0  PAPI_L3_DCM
+         6  3.909E+06          0   1.09E+06  1.574E+06  PAPI_L3_DCR
+         6        290          0      151.8      132.9  PAPI_L3_ICA
+         6        295          0      152.8        132  PAPI_L3_ICH
+         6         38          0      6.333      14.16  PAPI_L3_ICM
+         6          0          0          0          0  PAPI_L3_LDM
+         6    1.4E+09          0  7.313E+08  5.373E+08  PAPI_LD_INS
+         6  1.655E+09          0  8.455E+08  6.274E+08  PAPI_LST_INS
+         6          0          0          0          0  PAPI_SP_OPS
+         6  1.639E+08          0   8.58E+07  6.299E+07  PAPI_SR_INS
+         6  5.391E+08          0  2.656E+08  2.075E+08  PAPI_STL_ICY
+         6  2.758E+09          0  1.301E+09  1.019E+09  PAPI_TOT_CYC
+         6  3.755E+09          0  2.193E+09  1.216E+09  PAPI_TOT_IIS
+         6  3.678E+09          0  2.075E+09  1.282E+09  PAPI_TOT_INS
+         6  3.085E+04  2.336E+04  2.845E+04       2674  Peak Memory Usage Resident Set Size (VmHWM) (KB)
+         6       0.08          0    0.02667    0.03771  System load
+         6          0          0          0          0  cpu: Guest %
+         6          0          0          0          0  cpu: I/O Wait %
+         6          0          0          0          0  cpu: IRQ %
+         6      99.43      98.19      99.07     0.3994  cpu: Idle %
+         6          0          0          0          0  cpu: Nice %
+         6          0          0          0          0  cpu: Steal %
+         6      0.361          0    0.06017     0.1345  cpu: System %
+         6      1.444     0.5747     0.8719     0.2694  cpu: User %
+         6          0          0          0          0  cpu: soft IRQ %
+         6          0          0          0          0  io:cancelled_write_bytes
+         6   7.28E+06  1.283E+06   3.24E+06  2.768E+06  io:rchar
+         6          0          0          0          0  io:read_bytes
+         6       6800       5900       6050      335.4  io:syscr
+         6        100          0      16.67      37.27  io:syscw
+         6        600          0        100      223.6  io:wchar
+         6          0          0          0          0  io:write_bytes
+         6  2.508E+05  2.508E+05  2.508E+05   0.001913  meminfo:MemAvailable (MB)
+         6  2.136E+05  2.136E+05  2.136E+05   0.001108  meminfo:MemFree (MB)
+         6  2.637E+05  2.637E+05  2.637E+05    0.00273  meminfo:MemTotal (MB)
+         6  2.043E+05  2.042E+05  2.043E+05      36.23  program size (kB)
+         6        483        366      444.8      41.61  resident set size (kB)
+         6        220        206      215.7       4.46  resident shared pages
+         7          3          2      2.714     0.4518  status:Threads
+---------------------------------------------------------------------------------------
+```
+
 Without the filter, you can see that the counters collected is quite extensive: 
 
 ```bash
