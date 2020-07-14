@@ -57,7 +57,7 @@ By default, hundreds or thousands of counters are collected, depending on availa
 {
   "periodic": false,
   "periodicity seconds": 10.0,
-  "PAPI metrics": [ 
+  "PAPI metrics": [
     "PAPI_L1_DCM",
     "PAPI_L2_DCM",
     "PAPI_L3_DCM"
@@ -154,16 +154,16 @@ Reading Profile files in profile.*
 NODE 0;CONTEXT 0;THREAD 0:
 ---------------------------------------------------------------------------------------
 %Time    Exclusive    Inclusive       #Call      #Subrs  Inclusive Name
-              msec   total msec                          usec/call 
+              msec   total msec                          usec/call
 ---------------------------------------------------------------------------------------
 100.0        2,057        4,140           1           1    4140989 .TAU application
- 50.3        0.028        2,083           1           1    2083169 main 
- 50.3        0.049        2,083           1          11    2083141 do_work 
- 27.6        1,143        1,143           1           0    1143577 compute 
- 22.5          933          933           1           0     933707 compute_interchange 
-  0.1            5            5           3           0       1716 initialize 
-  0.0        0.573        0.573           3           0        191 allocateMatrix 
-  0.0        0.088        0.088           3           0         29 freeMatrix 
+ 50.3        0.028        2,083           1           1    2083169 main
+ 50.3        0.049        2,083           1          11    2083141 do_work
+ 27.6        1,143        1,143           1           0    1143577 compute
+ 22.5          933          933           1           0     933707 compute_interchange
+  0.1            5            5           3           0       1716 initialize
+  0.0        0.573        0.573           3           0        191 allocateMatrix
+  0.0        0.088        0.088           3           0         29 freeMatrix
 ---------------------------------------------------------------------------------------
 
 USER EVENTS Profile :NODE 0, CONTEXT 0, THREAD 0
@@ -243,7 +243,11 @@ NumSamples   MaxValue   MinValue  MeanValue  Std. Dev.  Event Name
 ---------------------------------------------------------------------------------------
 ```
 
-Without the filter, you can see that the counters collected is quite extensive: 
+Here's the same data in a Vampir trace:
+
+![Vampir image with monitoring example, 1 simulation process.](images/vampir-monitoring-papi.png)
+
+Without the filter, you can see that the counters collected is quite extensive:
 
 ```bash
 USER EVENTS Profile :NODE 0, CONTEXT 0, THREAD 0
