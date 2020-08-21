@@ -37,7 +37,7 @@ git clone https://github.com/UO-OACISS/tau2.git
 # Enter the TAU directory
 cd tau2
 # Configure
-./configure -mpi -iowrapper
+./configure -mpi -iowrapper -pthread
 # Make
 make -j install
 # Add the TAU utilities (e.g. tau_exec) to your path
