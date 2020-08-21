@@ -44,17 +44,75 @@ make -j install
 export PATH=$PATH:`pwd`/ibm64linux/bin
 ```
 
+The `ibm64linux` arch is used on POWER9 systems like the ORNL Summit machine.  On other architectures (e.g. x86_64, ARM64) change `ibm64linux` to your specific platform.
+
 ## Building TAU with Spack
 
 If you are using Spack, installing TAU for this support is even easier.  Note: the IO wrapper and pthread support are enabled by default, but to be pedantic/explicit do the following:
 
 ```bash
 spack install tau@develop +mpi +io +pthreads
+spack load tau
 ```
 
 To build without any TAU unrelated dependencies that aren't needed for the Skel support, disable some default dependencies:
 
 ```bash
 spack install tau@develop +mpi +io +pthreads ~binutils ~otf2 ~pdt 
+spack load tau
 ```
 
+## Using the plugin support
+
+To extract an MPI Collective and POSIX trace from an application, insert the `tau_exec` wrapper script in between your `jsrun`/`mpirun`/`srun` command arguments and the application executable.  For example, if you are using vanilla Open MPI and the ADIOS2 gray-scott tutorial example application, you would run something like the following:
+
+```bash
+[khuck@delphi gray-scott]$ mpirun -np 36 \
+tau_exec -T mpi,pthread \
+-io -skel \
+build-delphi/gray-scott simulation/settings-files.json
+
+Simulation writes data using engine type:              BP4
+========================================
+grid:             256x256x256
+steps:            10
+plotgap:          1
+F:                0.01
+k:                0.048
+dt:               2
+Du:               0.2
+Dv:               0.1
+noise:            1e-07
+output:           gs.bp
+adios_config:     adios2.xml
+process layout:   4x3x3
+local grid size:  64x86x86
+========================================
+Simulation at step 1 writing output step     1
+Simulation at step 2 writing output step     2
+Simulation at step 3 writing output step     3
+Simulation at step 4 writing output step     4
+Simulation at step 5 writing output step     5
+Simulation at step 6 writing output step     6
+Simulation at step 7 writing output step     7
+Simulation at step 8 writing output step     8
+Simulation at step 9 writing output step     9
+Simulation at step 10 writing output step     10
+[khuck@delphi gray-scott]$
+```
+
+In this example, the `tau_exec` script will `LD_PRELOAD` the necessary TAU libraries.  The `-T mpi,pthread` tells the script which TAU configuration to use (not required for Spack installations or if there is only one TAU configuration available).  The `-io` flag enables the POSIX I/O wrapper.  The `-skel` flag enables the skel plugin for TAU.
+
+After execution, you should see a directory of output trace files:
+
+```bash
+[khuck@delphi gray-scott]$ ls skel
+rank00000.trace  rank00008.trace  rank00016.trace  rank00024.trace  rank00032.trace
+rank00001.trace  rank00009.trace  rank00017.trace  rank00025.trace  rank00033.trace
+rank00002.trace  rank00010.trace  rank00018.trace  rank00026.trace  rank00034.trace
+rank00003.trace  rank00011.trace  rank00019.trace  rank00027.trace  rank00035.trace
+rank00004.trace  rank00012.trace  rank00020.trace  rank00028.trace
+rank00005.trace  rank00013.trace  rank00021.trace  rank00029.trace
+rank00006.trace  rank00014.trace  rank00022.trace  rank00030.trace
+rank00007.trace  rank00015.trace  rank00023.trace  rank00031.trace
+```
