@@ -1,5 +1,13 @@
 # Using the TAU Skel Plugin
 
+- [Using the TAU Skel Plugin](#using-the-tau-skel-plugin)
+  * [Overview](#overview)
+  * [Configuring and Building TAU from scratch](#configuring-and-building-tau-from-scratch)
+  * [Building TAU with Spack](#building-tau-with-spack)
+  * [Using the plugin support](#using-the-plugin-support)
+  * [Installation and usage on Summit](#installation-and-usage-on-summit)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 ## Overview
 
 The TAU "Skel" plugin is used to capture MPI Collective operations and POSIX I/O operations in a trace.  The resulting trace is used to generate a skeleton proxy application that will replicate the communication and I/O patterns for an application that cannot be shared otherwise (private repo, export controlled, etc.).  This page explains how to configure TAU to use the skeleton plugin, and how to use it to generate the skel data.  The trace data is written as a directory of JSON files that (currently) use the Python3 Plotly Gantt chart format. (we are considering switching to the Google Trace Event format).  Each function event (one trace record) contains something _like_ the following data:
