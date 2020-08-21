@@ -33,7 +33,7 @@ TAU does not have any additional dependencies for the skel plugin.  As expected,
 
 ```bash
 # Clone the public mirror of the TAU master branch
-git clone https://github.com/UO-OACISS/tau2
+git clone https://github.com/UO-OACISS/tau2.git
 # Enter the TAU directory
 cd tau2
 # Configure
