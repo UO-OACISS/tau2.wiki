@@ -9,4 +9,5 @@
      - [[Quick Start for p2z with TAU]]
      - [[Quick Start for LULESH with TAU]]
      - [[Paraprof with X11 Forwarding]]
+     - [[Using the TAU Skel Plugin]]
 - [[Frequently Asked Questions (FAQ)]]
