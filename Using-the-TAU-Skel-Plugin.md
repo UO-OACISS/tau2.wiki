@@ -116,3 +116,19 @@ rank00005.trace  rank00013.trace  rank00021.trace  rank00029.trace
 rank00006.trace  rank00014.trace  rank00022.trace  rank00030.trace
 rank00007.trace  rank00015.trace  rank00023.trace  rank00031.trace
 ```
+
+## Installation and usage on Summit
+
+TAU has been pre-configured and built for use with PGI 19.9 and GCC 7.4 compilers.  They are located in `/gpfs/alpine/world-shared/gen010/khuck/tau2.installations/skel-pgi19.9` and `/gpfs/alpine/world-shared/gen010/khuck/tau2.installations/skel-gcc7.4`, respectively.  There is also some sample data in `/gpfs/alpine/world-shared/gen010/khuck/tau2.installations/xgc-sample-data` from a very small, short run of XGC1 using ADIOS2 to write out periodic data.  Here's an example of how I used the PGI version of the builds.  In my job script, I did:
+
+```
+...
+source /gpfs/alpine/world-shared/gen010/khuck/tau2.installations/skel-pgi19.9/sourceme.sh
+
+export TAU_EXEC="tau_exec -T pgi,mpi,pthread -skel"
+export XGC_EXEC=/ccs/home/khuck/src/XGC-Devel/xgc-build/bin/xgc-es-cpp-gpu
+
+jsrun --nrs 48 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 \
+--rs_per_host 6 --latency_priority gpu-cpu --launch_distribution cyclic --bind packed:7 \
+${TAU_EXEC} ${XGC_EXEC}
+```
