@@ -10,4 +10,5 @@
      - [[Quick Start for LULESH with TAU]]
      - [[Paraprof with X11 Forwarding]]
      - [[Using the TAU Skel Plugin]]
+     - [[Using TAU with Python]]
 - [[Frequently Asked Questions (FAQ)]]
