@@ -11,4 +11,5 @@
      - [[Paraprof with X11 Forwarding]]
      - [[Using the TAU Skel Plugin]]
      - [[Using TAU with Python]]
+     - [[Streaming TAU data to ADIOS2 Profiles]]
 - [[Frequently Asked Questions (FAQ)]]
