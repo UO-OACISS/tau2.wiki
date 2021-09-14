@@ -16,7 +16,7 @@ TAU was installed from https://github.com/UO-OACISS/tau2/, using these commands:
 ```
 git clone https://github.com/UO-OACISS/tau2.git
 cd tau2
-module load nvhpc/21.7 spectrum-mpi cuda/11.4 papi/6.0.0.1 binutils/2.36.1 
+module load nvhpc/21.7 spectrum-mpi cuda/11.4 papi/6.0.0.1 binutils/2.36.1
 ./configure -mpi \
 -c++=mpicxx \
 -cc=mpicc \
@@ -88,7 +88,7 @@ APEX is installed in in `/gpfs/alpine/world-shared/phy122/lib/install/summit/ape
 ### How was APEX configured?
 APEX was installed with these commands:
 ```
-module load nvhpc/21.7 spectrum-mpi cuda/11.4 papi/6.0.0.1 binutils/2.36.1 
+module load nvhpc/21.7 spectrum-mpi cuda/11.4 papi/6.0.0.1 binutils/2.36.1
 module load otf2/2.3
 module load gperftools/2.8.1
 git clone https://github.com/UO-OACISS/apex.git
@@ -165,6 +165,8 @@ jsrun -n 4 -r 4 -a 1 -g 1 -c 10 -b rs $apex_cmd $xgc_bin_path --test
 ### Example output
 Here's a view of the Google Trace Events trace generated from the above command, visualized in Google Chrome:
 ![XGC trace visualized in Google Chrome](images/xgc-test-gtrace.png)
+And the same trace, visualized in Perfetto:
+![XGC trace visualized in Google Perfetto](images/xgc-test-perfetto.png)
 
 ## Known Issues
 * There is one problematic timer in the current XGC code base - the “F_SOURCE_FIRST_PART” timer that is started in `update_analytic_wrap` (in XGC_core/main_loop_f90_routines.F90) and stopped in `add_particle_and_grid_dist_funcs_wrap` overlaps with other timers (“UPDATE_ANALYTIC_F0” for example), and should either be removed or promoted up a function call or two, if it is intended to measure a phase.  If I commented out, TAU handles the timers fine.
