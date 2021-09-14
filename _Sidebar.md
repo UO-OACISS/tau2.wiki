@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Installing TAU]]
 - Using TAU
+     - [[Measuring XGC with TAU on Summit and Spock]]
      - [[Configuring TAU to measure IO libraries]]
      - [[Instrumenting CXX Applications]]
      - [[Measuring the Papyrus Key Value Store]]
