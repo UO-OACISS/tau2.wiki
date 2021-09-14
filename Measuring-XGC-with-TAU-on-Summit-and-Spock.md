@@ -164,7 +164,7 @@ jsrun -n 4 -r 4 -a 1 -g 1 -c 10 -b rs $apex_cmd $xgc_bin_path --test
 
 ### Example output
 Here's a view of the Google Trace Events trace generated from the above command, visualized in Google Chrome:
-
+![XGC trace visualized in Google Chrome](images/xgc-test-gtrace.png)
 
 ## Known Issues
 * There is one problematic timer in the current XGC code base - the “F_SOURCE_FIRST_PART” timer that is started in `update_analytic_wrap` (in XGC_core/main_loop_f90_routines.F90) and stopped in `add_particle_and_grid_dist_funcs_wrap` overlaps with other timers (“UPDATE_ANALYTIC_F0” for example), and should either be removed or promoted up a function call or two, if it is intended to measure a phase.  If I commented out, TAU handles the timers fine.
