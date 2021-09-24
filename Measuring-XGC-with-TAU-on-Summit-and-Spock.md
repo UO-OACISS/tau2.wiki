@@ -1,4 +1,4 @@
-# Measuring XGC with TAU on Summit and Spock
+# Measuring XGC with TAU on Summit (Spock coming soon)
 
 Here are some instructions for using TAU to measure XGC on Summit and Spock at OLCF.
 
